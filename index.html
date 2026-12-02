@@ -49,7 +49,6 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 /* portada */
 #s0 .h1{font-size:clamp(44px,min(6.3vw,11.21vh),372px)}
 #s0 .mw{max-width:94vw}
-.h1,.h2,.h3,.lead{text-shadow:0 2px 34px rgba(8,8,10,.9)}
 .h1.fit{font-size:clamp(40px,min(5.4vw,9.61vh),300px)}
 #s0 .hint{display:inline-flex;gap:12px;align-items:center;font:600 clamp(14px,min(1.1vw,1.96vh),66px) var(--body);color:var(--muted);letter-spacing:.06em}
 #s0 .hint kbd{font:700 clamp(14px,min(1.1vw,1.96vh),66px) var(--body);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--text);background:var(--panel)}
@@ -92,13 +91,13 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 /* un día sin red */
 #s3{display:flex;flex-direction:column;align-items:center;padding:4vh 5vw 8vh}
 .dayframe{flex:1;width:100%}
-.daygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:4.5vw;align-items:center;width:min(87.50vw,90vw)}
+.daygrid{display:grid;grid-template-columns:auto auto;justify-content:center;gap:6vw;align-items:center;width:90vw}
 .vigwrap{display:grid;place-items:center}
 .vig{position:relative;height:min(66vh,42vw);aspect-ratio:1}
 .vig .v{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;overflow:visible}
-.dayside{text-align:left;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(2vh,calc((100% - 62vh)/2))}
-.dclock{font:800 clamp(56px,min(7vw,12.46vh),450px)/.9 var(--head);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:1.6vh}
-.dtitle{font:700 clamp(24px,min(2.7vw,4.81vh),174px)/1.1 var(--head);letter-spacing:-.02em;margin-top:1.4vh;color:var(--red);visibility:hidden}
+.dayside{text-align:left;align-self:center}
+.dclock{font:800 clamp(64px,min(10vw,17.8vh),400px)/.9 var(--head);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:2vh}
+.dtitle{font:700 clamp(26px,min(3.6vw,6.4vh),150px)/1.1 var(--head);letter-spacing:-.02em;margin-top:2vh;color:var(--red);visibility:hidden;max-width:12em}
 .voice{font:600 clamp(22px,min(2.3vw,4.09vh),150px)/1.28 var(--head);letter-spacing:-.015em;margin-top:3.6vh;visibility:hidden}
 .voice .q{color:var(--red)}
 .fact{margin-top:3vh;font:400 clamp(18px,min(1.7vw,3.03vh),108px)/1.5 var(--body);color:#d2d2d8;visibility:hidden}
@@ -241,23 +240,24 @@ body.presenting #nav:hover{opacity:1}
 <section class="scene" id="s2" data-title="Los datos">
   <div class="top center">
     <div class="fx" data-b="0+" data-delay=".4"><div class="bigcount"><span id="c102">0</span> millones</div></div>
-    <p class="lead t" data-b="0+" data-delay=".9">de personas sin teléfono ni internet · unas 9 veces la población del Chaco</p>
+    <p class="lead t" data-b="0+" data-delay=".9">de personas sin teléfono ni internet · casi 9 veces la población del Chaco</p>
   </div>
-  <div class="gridlabel fx" id="glabel" data-b="0+" data-delay="2.2"><span class="legend2"><span class="legdot"></span><span>Cada punto = <b>10.000 personas</b></span></span></div>
+  <div class="gridlabel fx" id="glabel" data-b="0" data-delay="2.2"><span class="legend2"><span class="legdot"></span><span>Cada punto = <b>10.000 personas</b></span></span></div>
   <div class="bottom stackgrid">
     <div class="stats fx" data-b="0" data-delay="2.6">
       <div class="stat"><b>400.000</b><span>empresas afectadas</span></div>
       <div class="stat"><b>1 de cada 2</b><span>terminales de pago no pudo pasarse a otra compañía</span></div>
-      <div class="stat"><b>~12 horas</b><span>sin servicio (según la fuente, entre 12 y 14)</span></div>
+      <div class="stat"><b>~12 horas</b><span>de 4:05 a 16:00, y un par de horas más hasta recuperarse del todo</span></div>
     </div>
-    <p class="h3 t mw" data-b="1">Un café en Melbourne perdió unos <span class="red">A$600</span> ese día.<br><span class="muted">Ahora piensen en 400.000 negocios.</span></p>
+    
   </div>
+  <div style="position:absolute;inset:0" class="center"><div class="center gap scrim" data-b="1"><p class="h3 t mw">Un café en Melbourne perdió unos <span class="red">A$600</span> ese día.<br><span class="muted">Una persona, un negocio, un día.</span></p><p class="lead bright t" data-delay="1.4">Ahora piensen en cientos de miles de negocios.</p><div class="chips fx" data-delay="2.2"><span class="chip">Comercios</span><span class="chip">Trenes</span><span class="chip">Aerolíneas</span><span class="chip">Bancos</span><span class="chip">Hospitales</span><span class="chip">Empresas de software</span></div></div></div>
 </section>
 
 <!-- 3 · UN DÍA SIN RED -->
 <section class="scene" id="s3" data-title="Un día sin red">
   <div class="stackgrid dayframe">
-    <div class="daygrid" data-b="0-14">
+    <div class="daygrid" data-b="0-4">
       <div class="vigwrap fx">
         <div class="vig" id="vig">
           <!-- 0 · celular -->
@@ -328,16 +328,14 @@ body.presenting #nav:hover{opacity:1}
         <div class="kicker">Un día sin red · hora de Sídney</div>
         <div class="dclock" id="dclock">04:05</div>
         <div class="dtitle" id="dtitle"></div>
-        <p class="voice" id="dvoice"></p>
-        <p class="fact" id="dfact"></p>
       </div>
     </div>
-    <div class="center" data-b="15+">
+    <div class="center" data-b="5+">
       <p class="h2 t" style="margin-bottom:5vh">Llamadas al 000 que <span class="red">no se conectaron</span></p>
       <div class="counter fx">
-        <div class="ccard" data-c="15"><em>Nov. 2023 · Optus ante el Senado</em><b data-to="229">0</b><small>llamadas</small></div>
-        <div class="ccard" data-c="16"><em>Ene. 2024 · la propia Optus</em><b data-to="2697">0</b><small>llamadas</small></div>
-        <div class="ccard" data-c="17"><em>Nov. 2024 · ACMA, el regulador</em><b data-to="2145">0</b><small>personas distintas</small></div>
+        <div class="ccard" data-c="5"><em>Nov. 2023 · Optus ante el Senado</em><b data-to="229">0</b><small>llamadas</small></div>
+        <div class="ccard" data-c="6"><em>Ene. 2024 · la propia Optus</em><b data-to="2697">0</b><small>llamadas</small></div>
+        <div class="ccard" data-c="7"><em>Nov. 2024 · ACMA, el regulador</em><b data-to="2145">0</b><small>personas distintas</small></div>
       </div>
     </div>
   </div>
@@ -361,7 +359,7 @@ body.presenting #nav:hover{opacity:1}
     <div class="fx" data-b="1"><div class="rcount" id="rcount">90</div><div style="color:var(--muted);font:500 clamp(14px,1.2vw,24px) var(--body)">routers conectados</div></div>
   </div>
   <div class="over center">
-    <p class="h1 t" data-b="2">Protegieron al equipo.<br><span class="red">El país se quedó sin red.</span></p>
+    <p class="h1 fit t mw" data-b="2">Protegieron al equipo<br><span class="red">a costa de que el país se quede sin red.</span></p>
   </div>
 </section>
 
@@ -370,18 +368,20 @@ body.presenting #nav:hover{opacity:1}
   <div class="top center">
     <div class="kicker fx" data-b="0+">¿A quién le llegó el dinero?</div>
     <div class="stackgrid" style="margin-top:2vh">
-      <p class="h3 t" data-b="0-1">10,2 millones de personas afectadas</p>
-      <p class="h3 t" data-b="2+">Acercándonos a un solo punto: <span class="red">10.000 personas</span></p>
+      <p class="h3 t" data-b="0">10,2 millones de personas afectadas</p>
+      <p class="h3 t" data-b="1">Acercándonos a un solo punto: <span class="red">10.000 personas</span></p>
+      <p class="h3 t" data-b="2">¿Y los otros 10,2 millones?</p>
     </div>
-    <div class="chips fx" data-b="0-1" data-delay=".6" style="margin-top:1.8vh">
-      <span class="chip">La caída le costó a Singtel <b>A$61 millones</b> (provisión)</span>
-      <span class="chip">Multa del regulador: <b>A$12 millones</b></span>
+    <div class="chips fx" data-b="0" data-delay=".6" style="margin-top:1.8vh">
+      <span class="chip">La caída le costó a Singtel <b>A$61 millones</b></span>
+      <span class="chip">Multa del regulador, un año después: <b>A$12 millones</b></span>
     </div>
   </div>
   <div class="bottom center">
     <div class="stackgrid mw">
-      <p class="h3 t" data-b="1">La gran mayoría recibió <span style="color:#9fb0d0">200 GB de datos extra</span>.</p>
-      <p class="h3 t" data-b="2" data-delay="2.6">En todo el país, unas <span class="gold">1.100 personas</span> recibieron dinero en efectivo.<br><span class="muted">A$481.038 en total. Ni siquiera un punto entero.</span></p>
+      <p class="h3 t" data-b="1" data-delay="2.6">Optus pagó <span class="gold">A$481.038</span> en efectivo.<br>Lo cobraron unas <span class="gold">1.100 personas</span>: ni siquiera un punto entero.</p>
+      <div class="center gap" data-b="2"><p class="h3 t" data-delay="1.8">La gran mayoría recibió <span style="color:#a9b9d8">datos extra</span>:<br><span class="muted">200 GB con plan, o datos ilimitados los fines de semana con prepago.</span></p>
+        <div class="fx" data-delay="2.6"><span class="legend2"><span class="legdot" style="background:var(--gold);box-shadow:0 0 14px rgba(255,197,61,.8)"></span><span>El punto dorado: quienes cobraron en efectivo</span></span></div></div>
     </div>
   </div>
 </section>
@@ -400,10 +400,10 @@ body.presenting #nav:hover{opacity:1}
     <div class="rview" data-b="1">
       <div class="rtext">
         <div class="kicker fx">Informe de una persona</div>
-        <p class="quote t">“Llamé a emergencias tres veces. Nadie atendió. Nadie me volvió a llamar.”</p>
+        <p class="quote t">“Llamé a emergencias tres veces. La llamada no salió. Y nadie me volvió a llamar.”</p>
         <div class="biglegend fx" data-delay="2.6">
-          <p><i style="background:var(--red)"></i><b>2.145</b> personas no lograron comunicarse con el 000</p>
-          <p><i style="background:#fff"></i><b>369</b> nunca recibieron el control de bienestar que exige la ley</p>
+          <p><i style="background:var(--red)"></i><span><b>2.145</b> personas no lograron comunicarse con el 000</span></p>
+          <p><i style="background:var(--amber)"></i><span>A las <b>7:02</b> la empresa ya le había avisado al regulador</span></p>
         </div>
       </div>
       <div class="pbox fx" data-delay=".3"><canvas id="people"></canvas></div>
@@ -440,7 +440,7 @@ body.presenting #nav:hover{opacity:1}
   <div class="stackgrid mw scrim">
     <div class="gap" data-b="0"><p class="h3 t muted">Cuando un sistema falla, ¿a quién protege?</p><p class="h1 t" data-delay="1.4">A sus <span class="red">routers</span>.</p></div>
     <div class="gap" data-b="1"><p class="h1 t">¿Y quién nos protege<br><span class="red">a nosotros</span>?</p></div>
-    <div class="gap" data-b="2"><p class="h3 t">En septiembre de 2025, otra falla de Optus volvió a bloquear llamadas al 000.</p><p class="h1 t" data-delay="1.2">Al menos <span style="color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.12em">tres personas</span> que intentaron llamar murieron.</p><p class="lead t" data-delay="2.6">La policía y los forenses investigan si la falla influyó en cada muerte.</p></div>
+    <div class="gap" data-b="2"><p class="h3 t">En septiembre de 2025, otra falla de Optus volvió a bloquear llamadas al 000.</p><p class="h1 fit t" data-delay="1.2">Al menos <span style="color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.12em">tres personas</span> que intentaron llamar fallecieron.</p><p class="lead t" data-delay="2.6">Todavía se investiga si la falla influyó en cada caso.</p></div>
     <div class="gap" data-b="3"><p class="h3 t muted">Nos protege alguien que nunca vamos a conocer:</p><p class="h1 t" data-delay="1.2">alguien que pensó en nosotros <span class="red">antes del peor día</span>.</p></div>
     <div class="gap" data-b="4"><p class="h3 t muted">Estamos estudiando para escribir esa respuesta.<br>Queremos que diga:</p><p class="h1 t" data-delay="1.6" style="font-size:clamp(70px,12vw,210px)">a <span class="red">ustedes</span>.</p></div>
   </div>
@@ -465,7 +465,7 @@ body.presenting #nav:hover{opacity:1}
       <h5>Primarias</h5>
       <li><a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage" target="_blank" rel="noopener">Senado de Australia, informe sobre la caída de Optus, cap. 2</a>: cronología, causa, efectos y cifra inicial de 229 llamadas.</li>
       <li>Senado de Australia, informe sobre la caída de Optus, cap. 5: conclusiones y controles de bienestar.</li>
-      <li><a href="https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage" target="_blank" rel="noopener">ACMA: Optus paga A$12 millones de multa</a>: 2.145 personas y 369 sin control de bienestar.</li>
+      <li><a href="https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage" target="_blank" rel="noopener">ACMA: Optus paga A$12 millones de multa</a>: 2.145 personas sin acceso al 000.</li>
       <li>Ministra de Comunicaciones: Optus corrige la cifra de llamadas al 000 (2.697).</li>
       <li><a href="https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/financialResults/2024/Q3FY24/Dec%202023%20Biz%20update%20(Q3FY24)%20-%20v2.pdf" target="_blank" rel="noopener">Singtel, Business update Q3 FY24 (dic. 2023)</a>: provisión de A$61 millones.</li>
       <li><a href="https://censo.gob.ar/index.php/datos_definitivos_chaco/" target="_blank" rel="noopener">INDEC, Censo 2022: datos definitivos de Chaco</a>.</li>
@@ -483,7 +483,7 @@ body.presenting #nav:hover{opacity:1}
   </div>
 </section>
 
-<div id="fx"></div><div id="grain"></div>
+<div id="fx"></div>
 <div id="chapter"><b id="chn">01</b><span id="cht">Portada</span></div>
 <div id="nav"><button id="bprev" aria-label="Anterior">←</button><button id="bnext" aria-label="Siguiente">→</button></div>
 
@@ -534,8 +534,8 @@ const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ss=t=>t*t*(3-2*t), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const fmt=n=>Math.round(n).toLocaleString('es-AR');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DPR=Math.min(devicePixelRatio||1,2);
-const COL={white:[205,210,222],green:[47,210,122],red:[255,59,48],grey:[86,98,124],warm:[244,236,222]};
+let DPR=Math.min(devicePixelRatio||1,1.5);
+const COL={gold:[255,197,61],white:[205,210,222],green:[47,210,122],red:[255,59,48],grey:[86,98,124],warm:[244,236,222]};
 function numTo(el,to,{dur=1.6,dec=0,suffix=''}={}){const o={v:0};
   return gsap.to(o,{v:to,duration:dur,ease:'power3.out',onUpdate:()=>el.textContent=(dec?o.v.toFixed(dec).replace('.',','):fmt(o.v))+suffix});}
 function sizeCanvas(cv){const r=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(r.width*DPR));cv.height=Math.max(1,Math.round(r.height*DPR));
@@ -575,11 +575,13 @@ const field=(()=>{
     P.forEach(p=>{p.cf=p.c.slice();p.ct=col;});
     if(origin){const ox=origin[0],oy=origin[1];let mx=0;P.forEach(p=>{p.dw=Math.hypot(p.tx-ox,p.ty-oy);mx=Math.max(mx,p.dw);});P.forEach(p=>p.dw/=mx||1);}
     else P.forEach(p=>p.dw=Math.random());
-    gsap.killTweensOf(Wv);Wv.t=0;gsap.to(Wv,{t:1,duration:dur,ease:'none'});
+    gsap.killTweensOf(Wv);Wv.t=0;gsap.to(Wv,{t:1,duration:dur,ease:'none',onComplete:()=>{P.forEach(p=>{p.c[0]=p.ct[0];p.c[1]=p.ct[1];p.c[2]=p.ct[2];p.cs=null;});lastKey='';}});
   }
   function frame(now){
     requestAnimationFrame(frame);
-    if(F.a<.004&&G.sub<.004){if(!cleared){x.clearRect(0,0,w,h);cleared=true;}return;} cleared=false;
+    if(F.a<.004&&G.sub<.004){if(!cleared){x.clearRect(0,0,w,h);cleared=true;lastKey='';}return;} cleared=false;
+    const key=[F.a,F.r,F.cell,Cam.s,Cam.k,G.sub,G.gold,G.other,M.t,Wv.t,w,h,window.LITE].join('|');
+    if(key===lastKey)return; lastKey=key;
     x.clearRect(0,0,w,h);
     const cx=w/2,cy=h/2,mt=M.t,wt=Wv.t,tg=P[TI];
     for(const p of P){
@@ -591,7 +593,7 @@ const field=(()=>{
     for(let i=0;i<N;i++){const p=P[i];
       p.sx=cx+(p.x-fxp)*S;p.sy=cy+(p.y-fyp)*S;
       if(p.sx<-R*4||p.sx>w+R*4||p.sy<-R*4||p.sy>h+R*4){p.a=0;continue;}
-      let a=F.a*(.82+.18*Math.sin(now*.0016+p.ph));
+      let a=F.a;
       if(i===TI)a*=1-G.sub; else a*=G.other;
       p.a=a;if(a<.01)continue;
       if(wt<1||!p.cs)p.cs=`rgb(${p.c[0]|0},${p.c[1]|0},${p.c[2]|0})`;
@@ -600,7 +602,8 @@ const field=(()=>{
     }
     if(glow){x.globalCompositeOperation='lighter';const sz=R*7;
       for(const p of P){if(p.a<.01)continue;const r=p.c[0],g=p.c[1],red=clamp((r-g)/200),gr=clamp((g-r)/160),k=red>gr?red:gr;
-        if(k>.3){x.globalAlpha=p.a*.42*k;x.drawImage(red>gr?GLOW_R:GLOW_G,p.sx-sz/2,p.sy-sz/2,sz,sz);}}
+        if(r>200&&g>150&&p.c[2]<120){x.globalAlpha=p.a*.7;x.drawImage(GLOW_Y,p.sx-sz,p.sy-sz,sz*2,sz*2);}
+        else if(k>.3){x.globalAlpha=p.a*.42*k;x.drawImage(red>gr?GLOW_R:GLOW_G,p.sx-sz/2,p.sy-sz/2,sz,sz);}}
       x.globalCompositeOperation='source-over';}
     for(const g of groups.values()){x.globalAlpha=Math.max(.02,g.a);x.fillStyle=g.c;x.fill(g.path);}
     if(G.sub>.004){
@@ -615,7 +618,7 @@ const field=(()=>{
     }
     x.globalAlpha=1;
   }
-  let cleared=false;
+  let cleared=false,lastKey='';
   resize();addEventListener('resize',()=>{resize();});
   requestAnimationFrame(frame);
   return{morph,wave,F,Cam,G,P,TI,get w(){return w},get h(){return h},
@@ -641,14 +644,14 @@ function show(el,base){
     const dd=p.dataset.delay!=null?base+ +p.dataset.delay:(el.dataset.delay!=null?base+ +el.dataset.delay:d);
     if(p.matches('.t')&&p._split){gsap.set(p,{autoAlpha:1});
       gsap.fromTo(p._split.lines,{yPercent:118,rotate:2.5},{yPercent:0,rotate:0,duration:1.25,ease:'expo.out',stagger:.11,delay:dd,overwrite:true});}
-    else if(p!==el||!p.matches('.t')){gsap.fromTo(p,{autoAlpha:0,y:34,filter:'blur(10px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:1.2,ease:'expo.out',delay:dd,overwrite:true,clearProps:'filter'});}
+    else if(p!==el||!p.matches('.t')){gsap.fromTo(p,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:1.2,ease:'expo.out',delay:dd,overwrite:true});}
     d+=.14;
   });
 }
 function hide(el,instant){
   gsap.killTweensOf(el);parts(el).forEach(p=>{gsap.killTweensOf(p);if(p._split)gsap.killTweensOf(p._split.lines);});
   if(instant){gsap.set(el,{autoAlpha:0});return;}
-  gsap.to(el,{autoAlpha:0,y:-26,filter:'blur(8px)',duration:.55,ease:'power2.in',onComplete:()=>gsap.set(el,{y:0,filter:'none'})});
+  gsap.to(el,{autoAlpha:0,y:-26,duration:.5,ease:'power2.in',onComplete:()=>gsap.set(el,{y:0})});
 }
 let S=-1,B=0,lock=0;
 const SC={};
@@ -679,7 +682,7 @@ function prev(){const now=performance.now();if(now-lock<260)return;lock=now;B>0?
    ESCENAS
    ========================================================= */
 const MAP_FULL={type:'map',cx:.5,cy:.52,h:.84}, MAP_LOW={type:'map',cx:.5,cy:.66,h:.56};
-const GRID_EVID={type:'grid',cx:.5,cy:.45,w:.58,maxh:.35}, GRID_MONEY={type:'grid',cx:.5,cy:.52,w:.66,maxh:.42};
+const GRID_EVID={type:'grid',cx:.5,cy:.45,w:.58,maxh:.35}, GRID_MONEY={type:'grid',cx:.5,cy:.45,w:.62,maxh:.36};
 
 SC[0]={beats:1,apply(b,c){if(c.enter){const f=field.form();
   if(!f||f.type!=='map'||f.cy!==MAP_FULL.cy){field.morph(MAP_FULL,c.prevB<0&&!f?3.2:2.2);} field.wave(COL.white,null,1.2); field.alpha(.3,2.4);}}};
@@ -697,7 +700,7 @@ addEventListener('resize',placeGridLabel);placeGridLabel();
 SC[2]={beats:2,apply(b,c){
   if(c.enter){placeGridLabel();field.morph(GRID_EVID,2.4);field.wave(COL.red,null,1.2);field.alpha(1,1);const e=$('#c102');e.textContent='0';
     gsap.delayedCall(.6,()=>numTo(e,10.2,{dur:2.4,dec:1}));}
-  field.alpha(b===1?.28:1,1);
+  field.alpha(b===1?.1:1,1);
 }};
 
 /* --- un día sin red --- */
@@ -800,15 +803,14 @@ const day=(()=>{
     if(lv<2&&curLv>=2)gsap.to([fa],{autoAlpha:0,duration:.3});
     curLv=lv;}
   function setStop(i,lv){
-    if(i!==curI){curI=i;curLv=-1;gsap.set(['#dvoice','#dfact'],{autoAlpha:0});
-      const t=$('#dtitle');t.textContent=STOPS[i].title;gsap.fromTo(t,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.8,ease:'expo.out'});showVig(i);}
-    showLevel(lv);}
+    if(i!==curI){curI=i;
+      const t=$('#dtitle');t.textContent=STOPS[i].title;gsap.fromTo(t,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.8,ease:'expo.out'});showVig(i);}}
   function goStop(i,lv,first){stop();gsap.killTweensOf(st);const target=STOPS[i].m;
-    if(i!==curI&&Math.abs(st.m-target)>.5&&!first){gsap.to(['#dtitle','#dvoice','#dfact'],{autoAlpha:0,duration:.3});
+    if(i!==curI&&Math.abs(st.m-target)>.5&&!first){gsap.to('#dtitle',{autoAlpha:0,duration:.3});
       gsap.to(st,{m:target,duration:1.5,ease:'power2.inOut',onUpdate:render,onComplete:()=>setStop(i,lv)});}
     else{st.m=target;render();setStop(i,lv);}}
-  function syncB(i){if(S===3&&B<15){const nb=i*3+2;if(B!==nb){B=nb;history.replaceState(null,'','#3.'+nb);}}}
-  function free(){render();const i=stopAt(st.m);if(i!==curI){setStop(i,2);syncB(i);}}
+  function syncB(i){if(S===3&&B<5&&B!==i){B=i;history.replaceState(null,'','#3'+(i?'.'+i:''));}}
+  function free(){render();const i=stopAt(st.m);if(i!==curI){setStop(i,0);syncB(i);}}
   function stop(){if(playing){playing.kill();playing=null;$('#playic').setAttribute('d','M4 2.5v11l9-5.5z');}}
   function play(){if(playing){stop();return;}gsap.killTweensOf(st);if(st.m>=T1-1){st.m=T0;curI=-1;}
     $('#playic').setAttribute('d','M4 2.5h3v11H4zM9 2.5h3v11H9z');
@@ -817,17 +819,17 @@ const day=(()=>{
     onDrag(){st.m=T0+clamp(this.x/tw())*(T1-T0);free();}});
   track.addEventListener('pointerdown',e=>{if(e.target===knob)return;const r=track.getBoundingClientRect();stop();
     gsap.to(st,{m:T0+clamp((e.clientX-r.left)/r.width)*(T1-T0),duration:.9,ease:'power2.inOut',onUpdate:free});});
-  marks.forEach(mk=>mk.addEventListener('pointerdown',e=>{e.stopPropagation();const i=+mk.dataset.i;goStop(i,2);syncB(i);}));
+  marks.forEach(mk=>mk.addEventListener('pointerdown',e=>{e.stopPropagation();const i=+mk.dataset.i;goStop(i,0);syncB(i);}));
   addEventListener('resize',render);
   return{goStop,stop,render,reset(){stop();gsap.killTweensOf(st);curI=-1;curLv=-1;V.forEach((v,j)=>{gsap.set(v,{autoAlpha:0});VTL[j].pause(0);});}};
 })();
 let dayDC=null;
-SC[3]={beats:18,apply(b,c){
+SC[3]={beats:8,apply(b,c){
   field.alpha(0,.8);
   if(c.enter)day.reset();
   if(dayDC){dayDC.kill();dayDC=null;}
-  if(b<15){const i=Math.floor(b/3),lv=b%3;if(c.enter)dayDC=gsap.delayedCall(.7,()=>day.goStop(i,lv,true));else day.goStop(i,lv);}
-  else if(c.enter)day.goStop(4,2,true);
+  if(b<5){const i=b,lv=0;if(c.enter)dayDC=gsap.delayedCall(.7,()=>day.goStop(i,lv,true));else day.goStop(i,lv);}
+  else if(c.enter)day.goStop(4,0,true);
   $$('#s3 .ccard').forEach(cd=>{const on=b>=+cd.dataset.c,el=cd.querySelector('b');
     if(on&&!cd.classList.contains('on')){cd.classList.add('on');el.textContent='0';numTo(el,+el.dataset.to,{dur:1.8});}
     if(!on){cd.classList.remove('on');el.textContent='0';}});
@@ -860,11 +862,11 @@ const net=(()=>{
       if(q.k>=1){parts.splice(p,1);if(q.bad&&T.on){
         if(Math.random()<.5){const nb=adj[q.to].filter(j=>nodes[j].on);for(let c=0;c<Math.min(2,nb.length);c++)spawn(T,nb[(Math.random()*nb.length)|0],true,.8+Math.random()*.8);}}continue;}
       const k=eio(q.k),px=X(q.fx+(T.x-q.fx)*k),py=Y(q.fy+(T.y-q.fy)*k),sz=q.bad?16:10;
-      x.drawImage(q.bad?GLOW_R:GLOW_G,px-sz/2,py-sz/2,sz,sz);}
+      if(window.LITE){x.fillStyle=q.bad?'#ff3b30':'#2fd27a';x.fillRect(px-1.5,py-1.5,3,3);}else x.drawImage(q.bad?GLOW_R:GLOW_G,px-sz/2,py-sz/2,sz,sz);}
     let alive=0;const r=Math.max(3.4,w*.0052);
     for(const n of nodes){const cx=X(n.x),cy=Y(n.y);
       if(n.on){alive++;const l=n.heat||0,pul=.85+.15*Math.sin(now*.003+n.ph);
-        x.drawImage(l>.45?GLOW_R:GLOW_G,cx-r*4,cy-r*4,r*8,r*8);
+        if(!window.LITE)x.drawImage(l>.45?GLOW_R:GLOW_G,cx-r*4,cy-r*4,r*8,r*8);
         x.globalCompositeOperation='source-over';x.fillStyle=l>.45?`rgb(255,${(200-140*l)|0},${(120-70*l)|0})`:`rgba(47,210,122,${pul})`;
         x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();x.globalCompositeOperation='lighter';}
       else{const k=Math.min(1,(now-n.off)/1300);x.globalCompositeOperation='source-over';
@@ -889,18 +891,20 @@ SC[4]={beats:3,apply(b,c){field.alpha(0,.8);if(c.enter){net.layout();gsap.fromTo
   net.start(b>=1?'flood':'ok');net.dim(b===2?.18:1);},leave(){net.stop();}};
 
 /* --- dinero --- */
+let moneyDC=null;
 SC[5]={beats:3,apply(b,c){
-  const F=field;
-  if(c.enter){F.morph(GRID_MONEY,c.prevB<0&&S===5?2:2.2);F.wave(COL.red,null,1);F.alpha(1,1);}
-  if(b<=1){gsap.to(F.Cam,{s:1,k:0,duration:c.enter?.01:2,ease:'power3.inOut',overwrite:true});gsap.to(F.G,{sub:0,gold:0,other:1,duration:c.enter?.01:1.2,overwrite:true});}
-  if(b===0&&!c.enter)F.wave(COL.red,null,1.2);
-  if(b===1)F.wave(COL.grey,null,1.8);
-  if(b===2){const S2=(F.h*.44)/F.F.cell;
+  const F=field;if(moneyDC){moneyDC.kill();moneyDC=null;}
+  if(c.enter){F.morph(GRID_MONEY,2.2);F.wave(COL.red,null,1);F.alpha(1,1);}
+  if(b===0){gsap.to(F.Cam,{s:1,k:0,duration:c.enter?.01:2,ease:'power3.inOut',overwrite:true});gsap.to(F.G,{sub:0,gold:0,other:1,duration:c.enter?.01:1.2,overwrite:true});if(!c.enter)F.wave(COL.red,null,1.2);}
+  if(b===1){if(!c.enter&&c.prevB===2)F.wave(COL.red,null,.8);const cell=Math.min(GRID_MONEY.w*F.w,GRID_MONEY.maxh*F.h*51/20)/51,S2=(F.h*.3)/cell;
     gsap.to(F.Cam,{s:S2,k:1,duration:3,ease:'power3.inOut',overwrite:true});
     gsap.to(F.G,{other:0,duration:1.6,ease:'power2.in',overwrite:true});
     gsap.fromTo(F.G,{sub:0},{sub:1,duration:1.2,delay:1.4,ease:'power2.out'});
     gsap.fromTo(F.G,{gold:0},{gold:1,duration:2.2,delay:3,ease:'power2.inOut'});}
-},leave(){gsap.to(field.Cam,{s:1,k:0,duration:.01});gsap.to(field.G,{sub:0,gold:0,other:1,duration:.01});}};
+  if(b===2){gsap.to(F.Cam,{s:1,k:0,duration:c.enter?.01:2.4,ease:'power3.inOut',overwrite:true});
+    gsap.to(F.G,{sub:0,duration:c.enter?.01:.9,ease:'power2.in',overwrite:true});gsap.to(F.G,{other:1,gold:0,duration:c.enter?.01:1.2,delay:c.enter?0:.9});
+    moneyDC=gsap.delayedCall(c.enter?.3:1.6,()=>{F.wave(COL.grey,null,1.8);F.P[F.TI].ct=COL.gold;});}
+},leave(){if(moneyDC)moneyDC.kill();gsap.to(field.Cam,{s:1,k:0,duration:.01});gsap.to(field.G,{sub:0,gold:0,other:1,duration:.01});}};
 
 /* --- dos informes --- */
 (()=>{const svg=$('#ring');let h='';for(let d=0;d<365;d++){const a=(d/365)*6.2832-1.5708,hit=d===311,r1=hit?100:116,r2=hit?158:140;
@@ -911,7 +915,7 @@ SC[5]={beats:3,apply(b,c){
   h+=`<text x="160" y="198" fill="#a3a3ad" font-size="13" font-weight="600" text-anchor="middle">disponibilidad anual</text>`;
   svg.innerHTML=h;})();
 const people=(()=>{
-  const N=2145,blink=new Set();let s=11;while(blink.size<369){s=(s*16807)%2147483647;blink.add(s%N);}
+  const N=2145,blink=new Set();let s=11;
   const order=new Float32Array(N);for(let i=0;i<N;i++){s=(s*16807)%2147483647;order[i]=s/2147483647;}
   let g,raf=0,run=false;const R={t:0};let cols,cell;
   function lay(){g=sizeCanvas($('#people'));const{w,h}=g;cols=Math.ceil(Math.sqrt(N*w/h));cell=Math.min(w/cols,h/Math.ceil(N/cols));}
@@ -919,7 +923,7 @@ const people=(()=>{
     for(let i=0;i<N;i++){const k=clamp((R.t-order[i]*.8)/.2);if(k<=0)continue;const cx=ox+(i%cols+.5)*cell,cy=oy+Math.floor(i/cols)*cell+cell/2;
       if(blink.has(i)&&R.t>=1){x.globalAlpha=.4+.6*(.5+.5*Math.sin(now*.003+i));x.fillStyle='#fff';}else{x.globalAlpha=k;x.fillStyle='#ff3b30';}
       x.beginPath();x.arc(cx,cy,r*(k<1?(.4+.6*k)+.25*Math.sin(Math.PI*k):1),0,6.283);x.fill();}
-    x.globalAlpha=1;if(run)raf=requestAnimationFrame(draw);}
+    x.globalAlpha=1;if(run&&(R.t<1||blink.size))raf=requestAnimationFrame(draw);else run=false;}
   return{start(d=0){cancelAnimationFrame(raf);lay();run=true;R.t=0;gsap.killTweensOf(R);gsap.to(R,{t:1,duration:2.4,ease:'power1.inOut',delay:d});raf=requestAnimationFrame(draw);},
     stop(){run=false;cancelAnimationFrame(raf);}};
 })();
@@ -955,7 +959,7 @@ addEventListener('keydown',e=>{const k=e.key;
   else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev();}
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
   else if(k==='p'||k==='P')document.body.classList.toggle('presenting');
-  else if(k==='l'||k==='L'){window.LITE=!window.LITE;$('#grain').style.display=window.LITE?'none':'';}
+  else if(k==='l'||k==='L'){window.LITE=!window.LITE;}
   else if(k==='Home')go(0,0);else if(k==='End')go(scenes.length-1,0);
 },true);
 let tx=null,ty=null;
@@ -965,6 +969,9 @@ addEventListener('touchend',e=>{if(tx==null||e.target.closest('.track,.toggle,.s
 document.addEventListener('click',e=>{if(e.target.closest('a,button,.track,.toggle,.knob,#nav'))return;if(innerWidth>820)next();});
 
 if(RM)gsap.globalTimeline.timeScale(2.5);
+(()=>{let n=0,t0=performance.now(),slow=0;(function f(t){n++;if(t-t0>=2000){const fps=n*1000/(t-t0);n=0;t0=t;
+  if(fps<30&&!window.LITE){if(++slow>=2){window.LITE=true;DPR=1;dispatchEvent(new Event('resize'));console.info('Modo liviano activado ('+fps.toFixed(0)+' fps)');}}else slow=0;}
+  requestAnimationFrame(f);})(t0);})();
 const m=location.hash.match(/^#(\d+)(?:\.(\d+))?$/);
 go(m?+m[1]:0,m&&m[2]?+m[2]:0);
 })();
