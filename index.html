@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuando un sistema falla, ¿a quién protege? · DATA4QUALITY 2026</title>
+<meta name="description" content="Caso Optus, Australia, 8 de noviembre de 2023. DATA4QUALITY 2026 · UTN FRRe.">
+<meta name="theme-color" content="#0b0b0d">
+<style>
+:root{
+  --bg:#0b0b0d; --panel:#141418; --line:#26262d;
+  --text:#f4f2ee; --muted:#8e8e98; --dim:#55555e;
+  --red:#ff3b30; --red-soft:rgba(255,59,48,.16);
+  --green:#2fd27a; --green-soft:rgba(47,210,122,.14);
+  --amber:#ffb020;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- escenas ---------- */
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(20px,5vw,80px) clamp(20px,6vw,110px) clamp(70px,9vh,110px);
+  opacity:0;visibility:hidden;transform:translate3d(0,18px,0);
+  transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s linear .6s;overflow-y:auto}
+.scene.active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.r{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.r.on{opacity:1;transform:none}
+.kicker{font-size:clamp(12px,1.1vw,15px);letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:18px}
+h1,.big{font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.big{font-size:clamp(34px,5.6vw,88px)}
+.mid{font-size:clamp(24px,3.2vw,50px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.small{font-size:clamp(14px,1.25vw,18px);color:var(--muted);line-height:1.5}
+.red{color:var(--red)} .green{color:var(--green)} .muted{color:var(--muted)}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+
+/* ---------- servicios ---------- */
+.services{display:flex;gap:clamp(10px,2vw,28px);flex-wrap:wrap}
+.svc{--c:var(--green);width:clamp(84px,9vw,128px);display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.svc .ic{width:100%;aspect-ratio:1;border-radius:22px;display:grid;place-items:center;
+  border:2px solid var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);
+  transition:color .45s,border-color .45s,background-color .45s,transform .45s var(--ease),box-shadow .45s}
+.svc .ic svg{width:48%;height:48%}
+.svc .lb{font-size:clamp(11px,1vw,14px);font-weight:600;text-align:center}
+.svc .st{font-size:11px;color:var(--c);text-transform:uppercase;letter-spacing:.1em;font-weight:700;transition:color .45s}
+.svc .x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:13px;transform:scale(0);transition:transform .35s var(--ease)}
+.svc.off{--c:var(--red)} .svc.off .x{transform:scale(1)}
+.svc.focus .ic{transform:scale(1.1);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+
+/* ---------- apertura ---------- */
+#s0 .clock{font-variant-numeric:tabular-nums;font-size:clamp(70px,13vw,200px);font-weight:800;letter-spacing:-.04em;line-height:1;transition:color .5s}
+#s0 .clock.alarm{color:var(--red)}
+#s0 .q{margin-top:clamp(18px,3vh,36px)}
+
+/* ---------- evidencia ---------- */
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.cv{width:100%;display:block}
+.stats{display:grid;gap:clamp(14px,2.4vh,26px)}
+.stat b{display:block;font-size:clamp(30px,4vw,64px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat>span{font-size:clamp(14px,1.3vw,19px);color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,26px)}
+
+/* ---------- un día sin red ---------- */
+#s2{justify-content:flex-start;padding-top:clamp(22px,4vh,50px)}
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(12px,2vh,22px)}
+.dayclock{font-size:clamp(44px,6vw,96px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.daytitle{font-size:clamp(20px,2.2vw,34px);font-weight:700}
+.slider{position:relative;margin:clamp(10px,2vh,20px) 0 clamp(16px,3vh,30px)}
+.slider input{width:100%;-webkit-appearance:none;appearance:none;height:34px;background:transparent;cursor:pointer}
+.slider input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--line) var(--p,0%))}
+.slider input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--line) var(--p,0%))}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--text);margin-top:-10px;box-shadow:0 0 0 6px rgba(255,59,48,.35)}
+.slider input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--text);border:0;box-shadow:0 0 0 6px rgba(255,59,48,.35)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding:0 4px}
+.ticks span{cursor:pointer;transition:color .3s}
+.ticks span.on{color:var(--text);font-weight:700}
+.daybody{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,48px);align-items:start}
+.voice{font-size:clamp(20px,2.3vw,34px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.voice::before{content:"“";color:var(--red);margin-right:2px}
+.voice::after{content:"”";color:var(--red)}
+.fact{margin-top:14px;font-size:clamp(14px,1.3vw,18px);color:var(--muted);line-height:1.5}
+.optus{margin-top:14px;font-size:clamp(13px,1.15vw,16px);border-left:3px solid var(--amber);padding:6px 0 6px 12px;color:#e9dcc0}
+.swap{transition:opacity .25s ease}
+.swap.out{opacity:0}
+.counter{margin-top:clamp(14px,2.5vh,26px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.counter .card{opacity:.18;transition:opacity .5s,border-color .5s}
+.counter .card.on{opacity:1;border-color:var(--red)}
+.counter b{display:block;font-size:clamp(30px,3.6vw,56px);font-weight:800;color:var(--red);font-variant-numeric:tabular-nums;line-height:1.05}
+.counter small{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.counter em{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);font-weight:700}
+
+/* ---------- routers ---------- */
+#s3 .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(20px,3vw,50px);align-items:center}
+#routers{width:100%;aspect-ratio:16/10;display:block}
+.routercount{font-size:clamp(40px,5vw,80px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+
+/* ---------- dinero ---------- */
+.bars{display:grid;gap:clamp(16px,3vh,30px);margin-top:clamp(16px,3vh,34px)}
+.bar .lbl{display:flex;justify-content:space-between;gap:12px;font-size:clamp(14px,1.4vw,20px);margin-bottom:8px}
+.bar .lbl b{font-variant-numeric:tabular-nums}
+.bar .track{height:clamp(22px,3.4vh,38px);background:var(--panel);border-radius:8px;overflow:hidden}
+.bar .fill{height:100%;width:100%;transform-origin:left;transform:scaleX(0);border-radius:8px;transition:transform 1.4s var(--ease)}
+.bar.small .fill{min-width:4px}
+
+/* ---------- dos informes ---------- */
+#s5{justify-content:flex-start;padding-top:clamp(22px,4vh,50px)}
+.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:clamp(14px,2.5vh,26px)}
+.toggle button{padding:10px 18px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);color:var(--muted);transition:background-color .35s,color .35s}
+.toggle button.on{background:var(--text);color:var(--bg)}
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,34px)}
+.rep{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2vw,28px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .6s;opacity:.14;transform:scale(.97)}
+.rep.on{opacity:1;transform:none}
+.rep h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.rep .quote{font-size:clamp(15px,1.45vw,21px);line-height:1.45;font-weight:500;min-height:4.4em}
+.uptime{font-size:clamp(44px,5.6vw,90px);font-weight:800;color:var(--green);letter-spacing:-.03em;line-height:1;margin:12px 0 6px}
+.days{display:grid;grid-template-columns:repeat(73,1fr);gap:2px;margin-top:10px}
+.days i{aspect-ratio:1;background:var(--green);border-radius:1px;opacity:.85}
+.days i.hit{background:linear-gradient(90deg,var(--red) 50%,var(--green) 50%);opacity:1;box-shadow:0 0 0 2px var(--red)}
+#people{width:100%;display:block;margin-top:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.verdict{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;
+  opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.verdict.on{opacity:1;transform:none}
+.verdict b{font-size:clamp(16px,1.6vw,22px)}
+.pill{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.pill.ok{background:var(--green-soft);color:var(--green)} .pill.ko{background:var(--red-soft);color:var(--red)}
+.overlay{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;text-align:center;padding:8vw;
+  opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s linear .8s;z-index:5}
+.overlay.on{opacity:1;visibility:visible;transition:opacity .8s var(--ease),visibility 0s}
+
+/* ---------- cierre / final ---------- */
+.stack>*+*{margin-top:clamp(14px,3vh,34px)}
+.qr{background:#fff;border-radius:16px;padding:14px;width:clamp(160px,18vw,250px)}
+.qr svg{display:block;width:100%;height:auto}
+.srcs{columns:2;column-gap:40px;font-size:14px;line-height:1.5;color:var(--muted)}
+.srcs li{break-inside:avoid;margin:0 0 10px 18px}
+.srcs a{color:var(--text);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
+.srcs h4{column-span:all;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:6px 0 10px}
+
+/* ---------- navegación ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease);z-index:10}
+#nav{position:fixed;bottom:clamp(12px,2.5vh,24px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,3vw,40px);z-index:10;pointer-events:none}
+#nav>*{pointer-events:auto}
+#nav .btns{display:flex;gap:8px}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,24,.8);font-size:18px;transition:border-color .3s,opacity .3s}
+#nav button:hover{border-color:var(--muted)}
+#nav .hint{font-size:12px;color:var(--dim)}
+#nav .hint b{color:var(--muted);font-weight:600}
+body.presenting #nav .hint,body.presenting #nav .btns{opacity:0;transition:opacity .4s}
+body.presenting #nav:hover .btns{opacity:1}
+
+@media (max-width:820px){
+  html,body{overflow:auto}
+  .grid2,.daybody,#s3 .wrap,.reports{grid-template-columns:1fr}
+  .counter{grid-template-columns:1fr}
+  .srcs{columns:1}
+  #nav .hint{display:none}
+  .rep{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- 0 · APERTURA -->
+<section class="scene" id="s0" data-steps="4">
+  <div class="clock" id="clock">04:04</div>
+  <div class="services r on" id="svc0" style="margin-top:clamp(18px,4vh,40px)"></div>
+  <p class="mid q r" data-s="2">Cuando un sistema del que dependemos falla, <span class="red">¿a quién protege?</span></p>
+  <p class="mid q r" data-s="3">¿Y quién nos protege <span class="red">a nosotros</span>?</p>
+</section>
+
+<!-- 1 · EVIDENCIA -->
+<section class="scene" id="s1" data-steps="4">
+  <div class="kicker">Australia · 8 de noviembre de 2023 · red de Optus</div>
+  <div class="grid2">
+    <div>
+      <canvas class="cv" id="crowd"></canvas>
+      <p class="note">Cada punto representa a unas 10.000 personas (1.020 puntos).</p>
+    </div>
+    <div class="stats">
+      <div class="stat r" data-s="1"><b class="red"><span data-count="10.2" data-dec="1">0</span> millones</b><span>de personas sin teléfono ni internet: unas 9 veces la población del Chaco</span></div>
+      <div class="stat r" data-s="2"><b>400.000</b><span>empresas afectadas</span></div>
+      <div class="stat r" data-s="2"><b>1 de cada 2</b><span>terminales de pago no pudo pasarse a otra compañía: no podían cobrar</span></div>
+      <div class="stat r" data-s="2"><b>~12 horas</b><span>sin servicio, desde las 4:05 hasta la tarde <span class="note">(las fuentes dicen entre 12 y 14 h)</span></span></div>
+      <div class="card r" data-s="3"><span class="small">Un café en Melbourne perdió unos</span> <b style="font-size:clamp(22px,2.4vw,34px)">A$600</b> <span class="small">ese día. Ahora piensen en 400.000 negocios.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · UN DÍA SIN RED -->
+<section class="scene" id="s2" data-steps="8">
+  <div class="kicker">Un día sin red · recorré el día</div>
+  <div class="dayhead">
+    <div><div class="dayclock" id="dclock">04:05</div><div class="daytitle swap" id="dtitle"></div></div>
+    <div class="services" id="svc2"></div>
+  </div>
+  <div class="slider">
+    <input type="range" id="range" min="0" max="4" step="1" value="0" aria-label="Hora del día">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="swap" id="dbody">
+    <p class="voice" id="dvoice"></p>
+    <p class="fact" id="dfact"></p>
+    <p class="optus" id="doptus"></p>
+  </div>
+  <div class="counter" id="counter">
+    <div class="card" data-c="5"><em>Nov. 2023 · Optus ante el Senado</em><b data-to="229">0</b><small>llamadas al 000 que no se conectaron</small></div>
+    <div class="card" data-c="6"><em>Ene. 2024 · la propia Optus</em><b data-to="2697">0</b><small>llamadas al 000 que no se conectaron</small></div>
+    <div class="card" data-c="7"><em>Nov. 2024 · ACMA, el regulador</em><b data-to="2145">0</b><small>personas distintas que no lograron comunicarse</small></div>
+  </div>
+  <p class="note">Voces ilustrativas basadas en hechos documentados (Senado de Australia, cap. 2). Las dos primeras cifras cuentan llamadas; la última, personas.</p>
+</section>
+
+<!-- 3 · POR QUÉ SE CAYÓ -->
+<section class="scene" id="s3" data-steps="3">
+  <div class="kicker">¿Por qué se cayó?</div>
+  <div class="wrap">
+    <div class="stack">
+      <p class="mid">No fue un hackeo.<br>No fue una tormenta.</p>
+      <p class="small r" data-s="1">Una actualización de rutina en una red de otro país mandó una avalancha de información de rutas. Unos 90 routers superaron un límite de seguridad configurado de fábrica y <b style="color:var(--text)">se desconectaron para protegerse</b>.</p>
+      <div class="r" data-s="1"><div class="routercount" id="rcount">90</div><div class="small">routers conectados</div></div>
+      <p class="mid r" data-s="2">Protegieron al equipo.<br><span class="red">El país se quedó sin red.</span></p>
+    </div>
+    <canvas id="routers"></canvas>
+  </div>
+</section>
+
+<!-- 4 · DINERO -->
+<section class="scene" id="s4" data-steps="2">
+  <div class="kicker">¿A dónde fue el dinero?</div>
+  <p class="mid">Lo que costó la caída, en dólares australianos</p>
+  <div class="bars">
+    <div class="bar"><div class="lbl"><span>Costo para Singtel, la empresa dueña de Optus <span class="note">(provisión contable)</span></span><b>61 millones</b></div><div class="track"><div class="fill" style="background:var(--muted)" data-w="1"></div></div></div>
+    <div class="bar"><div class="lbl"><span>Multa del regulador (ACMA)</span><b>12 millones</b></div><div class="track"><div class="fill" style="background:var(--amber)" data-w="0.1967"></div></div></div>
+    <div class="bar small"><div class="lbl"><span>Compensación en efectivo a clientes</span><b class="red">481.038</b></div><div class="track"><div class="fill" style="background:var(--red)" data-w="0.00789"></div></div></div>
+  </div>
+  <p class="mid r" data-s="1" style="margin-top:clamp(20px,4vh,44px)">De 10,2 millones de afectados, <span class="red">solo unas mil personas</span> recibieron dinero. El resto recibió datos extra.</p>
+</section>
+
+<!-- 5 · DOS INFORMES -->
+<section class="scene" id="s5" data-steps="4">
+  <div class="kicker">Dos informes del mismo día</div>
+  <div><div class="toggle" id="toggle">
+    <button data-v="0">Informe de la red</button><button data-v="1">Informe de las personas</button><button data-v="2">Los dos</button>
+  </div></div>
+  <div class="reports">
+    <div class="rep" id="repA">
+      <h3>Informe de la empresa</h3>
+      <p class="quote">“Fallaron unos 90 routers. Los equipos se protegieron correctamente. Servicio restablecido a las 16 horas.”</p>
+      <div class="uptime">99,86 %</div>
+      <div class="small">disponibilidad anual · cada cuadrado es un día del año</div>
+      <div class="days" id="days"></div>
+      <p class="note">Cálculo propio: 12 h caídas ÷ 8.760 h del año (con 14 h: 99,84 %).</p>
+      <div class="verdict" id="vA"><b>Calidad del producto</b><span class="pill ok">Aprobado</span></div>
+    </div>
+    <div class="rep" id="repB">
+      <h3>Informe de una persona</h3>
+      <p class="quote">“Llamé a emergencias tres veces. Nadie atendió. Nadie me volvió a llamar.”</p>
+      <canvas id="people"></canvas>
+      <div class="legend"><span><i style="background:var(--red)"></i>2.145 personas no lograron comunicarse con el 000</span><span><i style="background:#fff"></i>369 nunca recibieron el control de bienestar que exige la ley</span></div>
+      <div class="verdict" id="vB"><b>Calidad en uso</b><span class="pill ko">Reprobado</span></div>
+    </div>
+  </div>
+  <div class="overlay" id="frase"><p class="big">La red se protegió a sí misma.<br><span class="red">Nadie protegió a las personas.</span></p></div>
+</section>
+
+<!-- 6 · QUÉ QUEREMOS DECIR -->
+<section class="scene" id="s6" data-steps="2">
+  <div class="stack">
+    <p class="big">Nadie le había pedido al sistema que cuidara a las personas.</p>
+    <p class="mid muted">Esa instrucción no existía.</p>
+    <p class="mid r" data-s="1">Cada sistema que usamos tiene escrito qué hacer cuando algo sale mal.<br><span class="red">¿Estamos nosotros en esa respuesta?</span></p>
+  </div>
+</section>
+
+<!-- 7 · CIERRE -->
+<section class="scene" id="s7" data-steps="6">
+  <div class="stack">
+    <p class="mid">Cuando un sistema falla, ¿a quién protege?</p>
+    <p class="big r" data-s="1">A sus routers.</p>
+    <p class="mid r" data-s="2">¿Y quién nos protege a nosotros?</p>
+    <p class="small r" data-s="3">En 2025, el número de emergencias de Optus volvió a fallar. Murieron al menos tres personas.</p>
+    <p class="big r" data-s="4">Alguien que pensó en nosotros<br><span class="red">antes del peor día.</span></p>
+  </div>
+  <div class="overlay" id="ustedes"><div class="stack"><p class="mid muted">Estamos estudiando para escribir esa respuesta.<br>Queremos que diga:</p><p class="big" style="font-size:clamp(60px,10vw,160px)">a <span class="red">ustedes</span>.</p></div></div>
+</section>
+
+<!-- 8 · FINAL -->
+<section class="scene" id="s8" data-steps="1">
+  <div class="grid2">
+    <div class="stack">
+      <div class="kicker">DATA4QUALITY 2026 · UTN FRRe</div>
+      <p class="big">Cuando un sistema falla,<br>¿a quién protege?</p>
+      <p class="small">Recorré la historia a tu ritmo: el día hora por hora y los dos informes. Usá las flechas o los botones de abajo.</p>
+      <p class="small"><a href="#fuentes" data-go="9">Fuentes y datos →</a> · <a href="datos.csv" download>Descargar datos (CSV)</a></p>
+    </div>
+    <div><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM14,0h1v1h-1zM15,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM21,0h1v1h-1zM23,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM29,0h1v1h-1zM30,0h1v1h-1zM31,0h1v1h-1zM32,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM11,5h1v1h-1zM13,5h1v1h-1zM16,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM24,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM11,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM32,8h1v1h-1zM0,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM18,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM0,10h1v1h-1zM1,10h1v1h-1zM6,10h1v1h-1zM9,10h1v1h-1zM15,10h1v1h-1zM17,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM29,10h1v1h-1zM4,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM26,11h1v1h-1zM31,11h1v1h-1zM0,12h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM31,12h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM23,13h1v1h-1zM29,13h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM31,14h1v1h-1zM0,15h1v1h-1zM2,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM12,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM0,16h1v1h-1zM1,16h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM31,16h1v1h-1zM3,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM23,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM1,18h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM31,18h1v1h-1zM1,19h1v1h-1zM2,19h1v1h-1zM8,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM1,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM32,20h1v1h-1zM0,21h1v1h-1zM3,21h1v1h-1zM8,21h1v1h-1zM11,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM8,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM32,23h1v1h-1zM0,24h1v1h-1zM1,24h1v1h-1zM3,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM0,26h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM31,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM31,27h1v1h-1zM0,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM18,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM16,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM30,29h1v1h-1zM0,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM29,31h1v1h-1zM0,32h1v1h-1zM1,32h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM26,32h1v1h-1zM29,32h1v1h-1zM32,32h1v1h-1z" fill="#0a0a0c"/></svg></div><p class="note">presentacion-data4quality-2026.vercel.app</p></div>
+  </div>
+</section>
+
+<!-- 9 · FUENTES -->
+<section class="scene" id="s9" data-steps="1">
+  <div class="kicker">Fuentes y datos</div>
+  <ul class="srcs">
+    <h4>Primarias</h4>
+    <li><a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage" target="_blank" rel="noopener">Senado de Australia, informe sobre la caída de Optus, cap. 2</a>: cronología, causa, efectos y cifra inicial de 229 llamadas.</li>
+    <li>Senado de Australia, informe sobre la caída de Optus, cap. 5: conclusiones y controles de bienestar.</li>
+    <li><a href="https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage" target="_blank" rel="noopener">ACMA: Optus paga A$12 millones de multa</a>: 2.145 personas y 369 sin control de bienestar.</li>
+    <li>Ministra de Comunicaciones: Optus corrige la cifra de llamadas al 000 (2.697).</li>
+    <li><a href="https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/financialResults/2024/Q3FY24/Dec%202023%20Biz%20update%20(Q3FY24)%20-%20v2.pdf" target="_blank" rel="noopener">Singtel, Business update Q3 FY24 (dic. 2023)</a>: provisión de A$61 millones.</li>
+    <li><a href="https://censo.gob.ar/index.php/datos_definitivos_chaco/" target="_blank" rel="noopener">INDEC, Censo 2022: datos definitivos de Chaco</a>.</li>
+    <h4>Prensa</h4>
+    <li><a href="https://www.itnews.com.au/news/optus-compensated-users-12m-for-lost-income-from-2023-outage-612615" target="_blank" rel="noopener">iTnews: compensación de A$481.038 en efectivo</a>.</li>
+    <li><a href="https://www.theregister.com/off-prem/2023/11/21/telco-ceo-quits-after-admitting-she-needs-rivalss-sims/382276" target="_blank" rel="noopener">The Register: límites de seguridad configurados por defecto</a>.</li>
+    <li><a href="https://www.sbs.com.au/news/article/optus-has-offered-customers-free-data-to-compensate-for-its-network-outage-is-it-enough/yx7lwo0js" target="_blank" rel="noopener">SBS News: el café de Melbourne</a>.</li>
+    <li><a href="https://www.thenewdaily.com.au/finance/consumer/2025/09/20/optus-outage-deaths" target="_blank" rel="noopener">The New Daily: la falla de 2025</a>.</li>
+    <li>iTnews: causa del corte.</li>
+    <h4>Notas</h4>
+    <li>99,86 % es un cálculo propio: 12 h ÷ 8.760 h. Las voces de la línea de tiempo son ilustrativas.</li>
+    <li><a href="datos.csv" download>Todos los datos con su fuente (CSV)</a>.</li>
+  </ul>
+</section>
+
+<div id="nav">
+  <div class="hint"><b>→</b> avanzar · <b>←</b> volver · <b>F</b> pantalla completa · <b>P</b> modo charla</div>
+  <div class="btns"><button id="bprev" aria-label="Anterior">←</button><button id="bnext" aria-label="Siguiente">→</button></div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C={red:css('--red'),green:css('--green'),line:css('--line'),dim:css('--dim'),text:css('--text'),panel:css('--panel')};
+const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const ease=t=>1-Math.pow(1-t,3);
+
+/* canvas helper: tamaño nítido */
+function fit(cv,ratio){
+  const w=cv.clientWidth||cv.parentElement.clientWidth, h=ratio?w*ratio:cv.clientHeight;
+  cv.style.height=h+'px'; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
+  const x=cv.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0); return {x,w,h};
+}
+/* tween de números */
+function tween(el,to,ms=1100,dec=0){
+  const from=0,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/(RM?1:ms)),v=from+(to-from)*ease(k);
+    el.textContent=dec?v.toFixed(dec).replace('.',','):fmt(v); if(k<1)requestAnimationFrame(f);})(t0);
+}
+
+/* ---------- íconos de servicios ---------- */
+const ICONS={
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ tren:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 13h.01M15 13h.01M8 20l-2 2M16 20l2 2M8 16l-1 4h10l-1-4"/></svg>',
+ pago:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="5" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg>',
+ hosp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+ e000:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><text x="12" y="15.6" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" stroke="none" font-family="Arial">000</text></svg>'
+};
+const SVC=[['tel','Teléfono'],['tren','Transporte'],['pago','Pagos'],['hosp','Hospitales'],['e000','Emergencias']];
+function buildSvc(el){
+  el.innerHTML=SVC.map(([k,l])=>`<div class="svc" data-k="${k}"><div class="ic">${ICONS[k]}</div><span class="x" aria-hidden="true">✕</span><span class="lb">${l}</span><span class="st">funciona</span></div>`).join('');
+}
+function setSvc(el,off,focus,stagger=0){
+  [...el.children].forEach((d,i)=>{
+    const k=d.dataset.k,isOff=off===true||(Array.isArray(off)&&off.includes(k));
+    setTimeout(()=>{d.classList.toggle('off',isOff);d.querySelector('.st').textContent=isOff?'sin servicio':'funciona';},stagger*i);
+    d.classList.toggle('focus',focus===k);
+  });
+}
+buildSvc($('#svc0')); buildSvc($('#svc2'));
+
+/* ---------- escena 1: multitud ---------- */
+const crowd={cv:$('#crowd'),t0:0,raf:0,run:false,
+  draw(now){
+    const {x,w,h}=this.g, cols=51, rows=20, cell=w/cols, r=cell*.32, k=this.run?(now-this.t0)/1600:0;
+    x.clearRect(0,0,w,h);
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const d=(i/cols*.75+j/rows*.25), p=Math.max(0,Math.min(1,(k-d*.8)*4));
+      x.fillStyle=p>0?`rgba(255,59,48,${.35+.65*p})`:'rgba(244,242,238,.22)';
+      x.beginPath(); x.arc(i*cell+cell/2,j*cell+cell/2,r*(1+.35*Math.sin(Math.PI*p)),0,6.283); x.fill();
+    }
+    if(this.run&&k<1.4) this.raf=requestAnimationFrame(t=>this.draw(t));
+  },
+  layout(){this.g=fit(this.cv,20/51);this.draw(performance.now());},
+  start(){cancelAnimationFrame(this.raf);this.run=true;this.t0=performance.now();this.draw(this.t0);},
+  reset(){cancelAnimationFrame(this.raf);this.run=false;this.layout();}
+};
+
+/* ---------- escena 2: un día sin red ---------- */
+const STOPS=[
+ {t:'04:05',title:'Todo se apaga',off:true,focus:'tel',
+  voz:'Trabajo de noche. Quise avisar en casa que salía. El mensaje no salió. Pensé que era mi teléfono.',
+  hecho:'Sin aviso y en todo el país, se cortaron internet, telefonía móvil y telefonía fija de la red de Optus.',
+  optus:'Mientras tanto, en Optus: a las 4:37 el equipo de red ya trabaja en la falla. El primer comunicado público llega a las 6:33.'},
+ {t:'06:00',title:'No hay cómo llegar',off:true,focus:'tren',
+  voz:'Llegué a la estación y no salía ningún tren. Quise pedir un auto por la aplicación. Tampoco.',
+  hecho:'Los trenes de Melbourne estuvieron detenidos una hora: los conductores no podían comunicarse con el centro de control. Durante el día se cancelaron cientos de trenes. Uber y 13Cabs no podían tomar reservas.'},
+ {t:'07:00',title:'Pedir ayuda',off:true,focus:'e000',
+  voz:'Me sentí mal. Marqué el 000 desde el teléfono fijo. No pasó nada.',
+  hecho:'Optus confirmó que desde los teléfonos fijos no se podía llamar al número de emergencias.',
+  optus:'Mientras tanto, en Optus: a las 7:02 la empresa avisa al regulador que las llamadas al 000 están afectadas. El público todavía no lo sabe.'},
+ {t:'09:00',title:'Abrir el negocio',off:true,focus:'pago',
+  voz:'Abrí el local como todos los días. El posnet no funcionaba. La gente ya no lleva efectivo. Se iban.',
+  hecho:'Cerca de la mitad de las terminales de pago no pudo pasarse a otro proveedor. Los bancos tuvieron fallas en pagos con tarjeta, atención telefónica y algunos cajeros.',
+  optus:'Caso real: un café en Melbourne perdió unos A$600 ese día (SBS News).'},
+ {t:'16:00',title:'Para la empresa, terminó',off:['e000'],focus:'e000',
+  voz:'Cerré la caja. El día no volvió.',
+  hecho:'Servicio restablecido para el 99 % de los clientes y Optus da por terminada la caída. Pero nadie sabía todavía cuántas personas habían intentado llamar a emergencias sin lograrlo.',
+  optus:'Ese número tardaría un año en conocerse.'}
+];
+const day={cur:-1,
+  init(){
+    $('#ticks').innerHTML=STOPS.map((s,i)=>`<span data-i="${i}">${s.t}</span>`).join('');
+    $('#ticks').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null)go(2,+i);});
+    $('#range').addEventListener('input',e=>go(2,+e.target.value));
+  },
+  show(i){
+    const s=STOPS[i]; const r=$('#range'); r.value=i; r.style.setProperty('--p',(i/(STOPS.length-1)*100)+'%');
+    $$('#ticks span').forEach((t,j)=>t.classList.toggle('on',j===i));
+    setSvc($('#svc2'),s.off,s.focus);
+    if(i===this.cur) return;
+    const prev=this.cur; this.cur=i;
+    const b=$('#dbody'),tt=$('#dtitle'); b.classList.add('out'); tt.classList.add('out');
+    setTimeout(()=>{
+      $('#dvoice').textContent=s.voz; $('#dfact').textContent=s.hecho;
+      const o=$('#doptus'); o.textContent=s.optus||''; o.style.display=s.optus?'':'none';
+      tt.textContent=s.title; b.classList.remove('out'); tt.classList.remove('out');
+    },prev<0?0:220);
+    this.clock(prev<0?s.t:STOPS[prev].t,s.t);
+  },
+  clock(a,b){
+    const m=s=>{const[h,mm]=s.split(':').map(Number);return h*60+mm;}, A=m(a),B=m(b),t0=performance.now(),el=$('#dclock');
+    (function f(t){const k=Math.min(1,(t-t0)/(RM?1:600)),v=Math.round(A+(B-A)*ease(k));
+      el.textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0'); if(k<1)requestAnimationFrame(f);})(t0);
+  },
+  counter(step){
+    $$('#counter .card').forEach(c=>{const on=step>=+c.dataset.c,b=c.querySelector('b');
+      if(on&&!c.classList.contains('on'))tween(b,+b.dataset.to,1200);
+      if(!on)b.textContent='0'; c.classList.toggle('on',on);});
+  }
+};
+day.init();
+
+/* ---------- escena 3: routers ---------- */
+const net=(()=>{
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const N=90, nodes=[], edges=[], parts=[];
+  while(nodes.length<N){
+    const a=rnd()*6.283, rr=Math.sqrt(rnd()), x=.6+Math.cos(a)*rr*.36, y=.5+Math.sin(a)*rr*.44;
+    if(nodes.every(n=>(n.x-x)**2+((n.y-y)*.62)**2>.0022)) nodes.push({x,y,load:0,cap:5+rnd()*6,on:true,off:0});
+  }
+  nodes.forEach((n,i)=>{
+    const near=nodes.map((m,j)=>[j,(m.x-n.x)**2+(m.y-n.y)**2]).filter(d=>d[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    near.forEach(([j])=>{if(!edges.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))edges.push([i,j]);});
+  });
+  const SRC={x:.06,y:.5};
+  const srcLinks=nodes.map((n,i)=>[i,n.x]).sort((a,b)=>a[1]-b[1]).slice(0,7).map(d=>d[0]);
+  const adj=nodes.map(()=>[]); edges.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a);});
+  let g,raf=0,phase='idle',t0=0,last=0,alive=N,running=false;
+  function spawn(from,to,col,spd){parts.push({fx:from.x,fy:from.y,to,k:0,col,spd});}
+  function frame(now){
+    const dt=Math.min(50,now-last)/1000; last=now;
+    const {x,w,h}=g, X=v=>v*w, Y=v=>v*h;
+    if(phase==='ok'&&parts.length<70&&Math.random()<.9){const e=edges[(Math.random()*edges.length)|0];const a=nodes[e[0]];if(a.on)spawn(a,e[1],'ok',.6+Math.random()*.6);}
+    if(phase==='flood'){
+      const el=(now-t0)/1000;
+      for(let s=0;s<(el<4?7:2);s++){const i=srcLinks[(Math.random()*srcLinks.length)|0];spawn(SRC,i,'bad',.9+Math.random()*.8);}
+      if(el>2.2) nodes.forEach(n=>{if(n.on&&Math.random()<.035){n.on=false;n.off=now;}});
+    }
+    x.clearRect(0,0,w,h);
+    x.lineWidth=1;
+    for(const [a,b] of edges){const A=nodes[a],B=nodes[b],live=A.on&&B.on;
+      x.strokeStyle=live?'rgba(47,210,122,.28)':'rgba(255,59,48,.07)';
+      x.beginPath();x.moveTo(X(A.x),Y(A.y));x.lineTo(X(B.x),Y(B.y));x.stroke();}
+    if(phase==='flood'||phase==='done'){x.strokeStyle='rgba(255,59,48,.3)';
+      for(const i of srcLinks){x.beginPath();x.moveTo(X(SRC.x),Y(SRC.y));x.lineTo(X(nodes[i].x),Y(nodes[i].y));x.stroke();}}
+    for(let p=parts.length-1;p>=0;p--){
+      const q=parts[p],T=nodes[q.to]; q.k+=dt*q.spd*2.2;
+      if(q.k>=1){parts.splice(p,1);
+        if(q.col==='bad'&&T.on){T.load++; if(T.load>T.cap){T.on=false;T.off=now;}
+          else{const nb=adj[q.to].filter(j=>nodes[j].on);for(let c=0;c<Math.min(2,nb.length);c++)spawn(T,nb[(Math.random()*nb.length)|0],'bad',.9+Math.random()*.8);}}
+        continue;}
+      const px=X(q.fx+(T.x-q.fx)*q.k),py=Y(q.fy+(T.y-q.fy)*q.k);
+      x.fillStyle=q.col==='bad'?C.red:C.green; x.globalAlpha=q.col==='bad'?.95:.7;
+      x.beginPath();x.arc(px,py,q.col==='bad'?2.4:1.8,0,6.283);x.fill(); x.globalAlpha=1;
+    }
+    alive=0;
+    for(const n of nodes){
+      const cx=X(n.x),cy=Y(n.y),r=Math.max(3.5,w*.0065);
+      if(n.on){alive++;const l=Math.min(1,n.load/n.cap);
+        x.fillStyle=l>.5?`rgb(${47+208*l|0},${210-151*l|0},${122-74*l|0})`:C.green;
+        x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();}
+      else{const k=Math.min(1,(now-n.off)/500);
+        x.strokeStyle=C.red;x.lineWidth=1.5;x.globalAlpha=1-.55*k;
+        x.beginPath();x.arc(cx,cy,r+(1-k)*8,0,6.283);x.stroke();x.globalAlpha=1;
+        x.fillStyle='#1b1b20';x.beginPath();x.arc(cx,cy,r*.8,0,6.283);x.fill();}
+    }
+    x.fillStyle=phase==='flood'||phase==='done'?C.red:C.dim; x.beginPath();x.arc(X(SRC.x),Y(SRC.y),8,0,6.283);x.fill();
+    x.fillStyle='#8e8e98';x.font='600 12px system-ui,sans-serif';x.textAlign='center';
+    x.fillText('Red de otro país',X(SRC.x),Y(SRC.y)+26);x.fillText('Núcleo de la red de Optus',X(.6),Y(.97));
+    $('#rcount').textContent=alive; $('#rcount').style.color=alive<N?C.red:'';
+    if(phase==='flood'&&alive===0){phase='done';}
+    if(running&&!(phase==='done'&&parts.length===0)) raf=requestAnimationFrame(frame);
+  }
+  return{
+    layout(){g=fit($('#routers'),10/16);},
+    start(p){
+      if(p==='ok'){nodes.forEach(n=>{n.on=true;n.load=0;});parts.length=0;}
+      if(p==='flood'&&phase==='flood')return;
+      phase=p;t0=performance.now();last=t0;running=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+    },
+    stop(){running=false;cancelAnimationFrame(raf);}
+  };
+})();
+
+/* ---------- escena 5: personas y días ---------- */
+$('#days').innerHTML=Array.from({length:365},(_,i)=>`<i${i===311?' class="hit"':''}></i>`).join('');
+const people=(()=>{
+  const N=2145,COLS=65,blink=new Set(); let s=11;
+  while(blink.size<369){s=(s*16807)%2147483647;blink.add(s%N);}
+  let g,raf=0,run=false,t0=0;
+  function draw(now){
+    const {x,w,h}=g,cell=w/COLS,r=cell*.34,k=Math.min(1,(now-t0)/1400);
+    x.clearRect(0,0,w,h);
+    const shown=Math.floor(N*ease(k));
+    for(let i=0;i<N;i++){
+      const cx=(i%COLS)*cell+cell/2,cy=Math.floor(i/COLS)*cell+cell/2;
+      if(i>=shown){x.fillStyle='rgba(244,242,238,.07)';}
+      else if(blink.has(i)&&k>=1){const a=.45+.55*(.5+.5*Math.sin(now/420+i));x.fillStyle=`rgba(255,255,255,${a})`;}
+      else x.fillStyle=C.red;
+      x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();
+    }
+    if(run) raf=requestAnimationFrame(draw);
+  }
+  return{layout(){g=fit($('#people'),Math.ceil(N/COLS)/COLS);draw(performance.now());},
+    start(){if(run)return;run=true;t0=performance.now();raf=requestAnimationFrame(draw);},
+    stop(){run=false;cancelAnimationFrame(raf);}};
+})();
+function reports(v){
+  $$('#toggle button').forEach(b=>b.classList.toggle('on',+b.dataset.v===Math.min(v,2)));
+  $('#repA').classList.toggle('on',v===0||v>=2);
+  $('#repB').classList.toggle('on',v>=1);
+  $('#vA').classList.toggle('on',v>=2); $('#vB').classList.toggle('on',v>=2);
+  $('#frase').classList.toggle('on',v===3);
+  if(v>=1&&v<3)people.start(); else people.stop();
+}
+$('#toggle').addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)go(5,+v);});
+
+/* ---------- motor de escenas ---------- */
+const scenes=$$('.scene'); let S=-1,T=0;
+const steps=i=>+scenes[i].dataset.steps||1;
+const HOOK={
+  0(st){const c=$('#clock');
+    if(st>=1){if(c.textContent!=='04:05'){c.textContent='04:05';c.classList.add('alarm');}setSvc($('#svc0'),true,null,RM?0:110);}
+    else{c.textContent='04:04';c.classList.remove('alarm');setSvc($('#svc0'),false);}},
+  1(st,enter){const b=$('#s1 [data-count]');
+    if(enter){crowd.reset();b.textContent='0';}
+    if(st>=1&&!crowd.run){crowd.start();tween(b,10.2,1500,1);}},
+  2(st){day.show(Math.min(st,4));day.counter(st);},
+  3(st,enter){if(enter)net.layout(); net.start(st>=1?'flood':'ok');},
+  4(st){$$('#s4 .fill').forEach((f,i)=>setTimeout(()=>f.style.transform=`scaleX(${f.dataset.w})`,RM?0:i*250));},
+  5(st,enter){if(enter)people.layout();reports(st);},
+  7(st){$('#ustedes').classList.toggle('on',st>=5);}
+};
+function leave(i){scenes[i].querySelectorAll('.overlay').forEach(o=>o.classList.remove('on'));if(i===3)net.stop();if(i===5)people.stop();if(i===4)$$('#s4 .fill').forEach(f=>f.style.transform='scaleX(0)');}
+function go(i,st=0){
+  i=Math.max(0,Math.min(scenes.length-1,i)); st=Math.max(0,Math.min(steps(i)-1,st));
+  const enter=i!==S;
+  if(enter){if(S>=0){scenes[S].classList.remove('active');leave(S);}scenes[i].classList.add('active');scenes[i].scrollTop=0;}
+  S=i;T=st;
+  scenes[i].querySelectorAll('.r[data-s]').forEach(e=>e.classList.toggle('on',st>=+e.dataset.s));
+  HOOK[i]&&HOOK[i](st,enter);
+  $('#progress').style.transform=`scaleX(${(i+ (st+1)/steps(i))/scenes.length})`;
+  history.replaceState(null,'','#'+i+(st?'.'+st:''));
+}
+const next=()=>T<steps(S)-1?go(S,T+1):go(S+1,0);
+const prev=()=>T>0?go(S,T-1):go(S-1,steps(Math.max(0,S-1))-1);
+$('#bnext').onclick=next; $('#bprev').onclick=prev;
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(+a.dataset.go);}));
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}
+  else if(k==='p'||k==='P'){document.body.classList.toggle('presenting');}
+  else if(k==='Home'){go(0);} else if(k==='End'){go(scenes.length-1);}
+},true);
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx==null||e.target.closest('input'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)(d<0?next:prev)();tx=null;});
+let rz; addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{crowd.layout();if(S===3)net.layout();people.layout();},150);});
+
+crowd.layout();
+const m=location.hash.match(/^#(\d+)(?:\.(\d+))?$/);
+go(m?+m[1]:0,m&&m[2]?+m[2]:0);
+})();
+</script>
+</body>
+</html>

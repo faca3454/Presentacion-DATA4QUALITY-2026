@@ -1,0 +1,18 @@
+dato,valor,unidad,fecha,fuente,url,tipo
+Personas afectadas,10200000,personas,2023-11-08,Senado de Australia - informe Optus cap. 2,https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage,primaria
+Empresas afectadas,400000,empresas,2023-11-08,Senado de Australia - informe Optus cap. 2,https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage,primaria
+Terminales de pago que no pudieron cambiar de proveedor,50,% aprox.,2023-11-08,Senado de Australia - informe Optus cap. 2,https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage,primaria
+Duracion de la caida,12 a 14,horas,2023-11-08,Senado de Australia - informe Optus cap. 2 (varia segun restablecimiento parcial o total),https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage,primaria
+Routers que se desconectaron,90 aprox.,routers,2023-11-08,Presentacion de Optus al Senado,,primaria
+Limite de seguridad configurado por defecto,si,,2023-11-21,The Register,https://www.theregister.com/off-prem/2023/11/21/telco-ceo-quits-after-admitting-she-needs-rivalss-sims/382276,secundaria
+Llamadas al 000 no conectadas (primer informe),229,llamadas,2023-11,Senado de Australia - informe Optus cap. 2,https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/OptusNetworkOutage/Report/Chapter_2_-_The_Optus_network_outage,primaria
+Llamadas al 000 no conectadas (revision de Optus),2697,llamadas,2024-01,Ministra de Comunicaciones de Australia,,primaria
+Personas que no lograron comunicarse con el 000,2145,personas,2024-11,ACMA,https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage,primaria
+Personas sin control de bienestar,369,personas,2024-11,ACMA,https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage,primaria
+Costo de la caida para Singtel (provision),61000000,AUD,2023-12,Singtel Business update Q3 FY24,https://cdn1.singteldigital.com/content/dam/singtel/investorRelations/financialResults/2024/Q3FY24/Dec%202023%20Biz%20update%20(Q3FY24)%20-%20v2.pdf,primaria
+Multa del regulador,12000000,AUD,2024-11,ACMA,https://acma.gov.au/articles/2024-11/optus-pays-12-million-penalty-triple-zero-outage,primaria
+Compensacion en efectivo a clientes,481038,AUD,2024-10,iTnews,https://www.itnews.com.au/news/optus-compensated-users-12m-for-lost-income-from-2023-outage-612615,secundaria
+Perdida de un cafe en Melbourne,600,AUD,2023-11,SBS News,https://www.sbs.com.au/news/article/optus-has-offered-customers-free-data-to-compensate-for-its-network-outage-is-it-enough/yx7lwo0js,secundaria
+Muertes en la falla del 000 de septiembre 2025,3 (al menos),personas,2025-09-18,The New Daily,https://www.thenewdaily.com.au/finance/consumer/2025/09/20/optus-outage-deaths,secundaria
+Disponibilidad anual estimada,99.86,%,2023,Calculo propio: 1 - 12 h / 8760 h (con 14 h: 99.84),,calculo propio
+Relacion con la poblacion del Chaco,9 aprox.,veces,2022,Calculo propio sobre INDEC Censo 2022,https://censo.gob.ar/index.php/datos_definitivos_chaco/,calculo propio
