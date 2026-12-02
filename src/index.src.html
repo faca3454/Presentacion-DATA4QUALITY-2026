@@ -11,7 +11,7 @@
 @font-face{font-family:"Inter";font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,/*FONT_INTER*/) format("woff2")}
 :root{
   --bg:#08080a; --panel:rgba(22,22,27,.72); --line:rgba(255,255,255,.09);
-  --text:#f4f2ee; --muted:#8f8f99; --dim:#4f4f58;
+  --text:#f4f2ee; --muted:#aeaeb8; --dim:#6a6a74;
   --red:#ff3b30; --green:#2fd27a; --amber:#ffb020; --gold:#ffc53d;
   --head:"Inter Tight","Inter",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
 }
@@ -38,6 +38,10 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .h3{font:700 clamp(22px,2.6vw,44px)/1.15 var(--head);letter-spacing:-.02em}
 .lead{font:400 clamp(17px,1.55vw,32px)/1.5 var(--body);color:var(--muted)}
 .tiny{font:500 12px/1.5 var(--body);color:var(--dim)}
+.kicker.big{font-size:clamp(16px,1.7vw,34px);letter-spacing:.2em}
+.lead.bright{color:#e4e4ea}
+.scrim{position:relative;isolation:isolate}
+.scrim::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(8,8,10,.92) 40%,rgba(8,8,10,0))}
 .red{color:var(--red)} .green{color:var(--green)} .muted{color:var(--muted)} .gold{color:var(--gold)}
 .mw{max-width:min(1180px,88vw)}
 .gap>*+*{margin-top:clamp(14px,2.6vh,30px)}
@@ -47,8 +51,8 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 #s0 .mw{max-width:94vw}
 .h1,.h2,.h3,.lead{text-shadow:0 2px 34px rgba(8,8,10,.9)}
 .h1.fit{font-size:clamp(40px,5.4vw,100px)}
-#s0 .hint{display:inline-flex;gap:10px;align-items:center;font:600 13px var(--body);color:var(--muted);letter-spacing:.06em}
-#s0 .hint kbd{font:700 13px var(--body);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--text);background:var(--panel)}
+#s0 .hint{display:inline-flex;gap:12px;align-items:center;font:600 clamp(14px,1.1vw,22px) var(--body);color:var(--muted);letter-spacing:.06em}
+#s0 .hint kbd{font:700 clamp(14px,1.1vw,22px) var(--body);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--text);background:var(--panel)}
 .pulse{animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 
@@ -94,7 +98,7 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .dtitle{font:700 clamp(24px,2.7vw,58px)/1.1 var(--head);letter-spacing:-.02em;margin-top:1.4vh;color:var(--red);visibility:hidden}
 .voice{font:600 clamp(22px,2.3vw,50px)/1.28 var(--head);letter-spacing:-.015em;margin-top:3.6vh;visibility:hidden}
 .voice .q{color:var(--red)}
-.fact{margin-top:2.6vh;font:400 clamp(16px,1.45vw,30px)/1.5 var(--body);color:#c1c1ca;visibility:hidden}
+.fact{margin-top:3vh;font:400 clamp(18px,1.7vw,36px)/1.5 var(--body);color:#d2d2d8;visibility:hidden}
 .optus{display:inline-block;margin-top:2.2vh;font:500 clamp(14px,1.22vw,26px)/1.45 var(--body);color:#ecd9b2;border-left:3px solid var(--amber);padding:4px 0 4px 14px;visibility:hidden}
 .counter{display:flex;justify-content:center;gap:2vw}
 .ccard{width:clamp(220px,26vw,480px);padding:2.2vw 2.2vw 2vw;border-radius:24px;border:1px solid var(--line);background:var(--panel);text-align:left;
@@ -112,7 +116,7 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .fill{position:absolute;left:0;top:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ff6a3d,var(--red));width:100%;transform-origin:left;transform:scaleX(0)}
 .mark{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
 .mark i{width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.25);margin-top:19px;transition:border-color .4s,background-color .4s}
-.mark span{font:600 clamp(12px,.95vw,18px) var(--body);color:var(--dim);font-variant-numeric:tabular-nums;transition:color .4s;position:absolute;top:40px;white-space:nowrap}
+.mark span{font:700 clamp(15px,1.25vw,26px) var(--body);color:#7a7a84;font-variant-numeric:tabular-nums;transition:color .4s;position:absolute;top:40px;white-space:nowrap}
 .mark.past i{border-color:var(--red);background:var(--red)}
 .mark.cur span{color:var(--text)}
 .knob{position:absolute;left:0;top:10px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--text);cursor:grab;
@@ -120,7 +124,7 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .knob:active{cursor:grabbing}
 
 /* routers */
-#routers{position:absolute;left:4vw;top:27vh;width:92vw;height:52vh}
+#routers{position:absolute;left:4vw;top:30vh;width:92vw;height:47vh}
 #s4 .top{position:absolute;top:7vh;left:0;right:0}
 #s4 .bottom{position:absolute;bottom:8vh;left:0;right:0}
 .rcount{font:800 clamp(48px,5.4vw,120px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -198,10 +202,10 @@ body.presenting #nav:hover{opacity:1}
 
 <!-- 0 · PORTADA -->
 <section class="scene center" id="s0" data-title="Portada">
-  <div class="gap mw">
-    <div class="kicker fx" data-b="0+">DATA4QUALITY 2026 · UTN FRRe</div>
+  <div class="gap mw scrim">
+    <div class="kicker big fx" data-b="0+">DATA4QUALITY 2026 · UTN FRRe</div>
     <h1 class="h1 t" data-b="0+">Cuando un sistema falla,<br><span class="red">¿a quién protege?</span></h1>
-    <p class="lead t" data-b="0+" data-delay="1.1">La caída de la red de Optus · Australia · 8 de noviembre de 2023</p>
+    <p class="lead bright t" data-b="0+" data-delay="1.1">La caída de la red de Optus · Australia · 8 de noviembre de 2023</p>
     <div class="fx" data-b="0+" data-delay="2.2"><span class="hint pulse"><kbd>→</kbd> para comenzar</span></div>
   </div>
 </section>
@@ -320,7 +324,6 @@ body.presenting #nav:hover{opacity:1}
         <div class="dtitle" id="dtitle"></div>
         <p class="voice" id="dvoice"></p>
         <p class="fact" id="dfact"></p>
-        <p><span class="optus" id="doptus"></span></p>
       </div>
     </div>
     <div class="center" data-b="15+">
@@ -347,7 +350,7 @@ body.presenting #nav:hover{opacity:1}
     <div class="stackgrid">
       <p class="h2 t" data-b="0-1">No fue un hackeo. No fue una tormenta.</p>
     </div>
-    <p class="lead t mw" data-b="1" style="margin-top:1.6vh;max-width:900px">Una actualización de rutina en una red de otro país mandó una avalancha de información. Unos 90 routers superaron un límite de seguridad configurado de fábrica y <b style="color:var(--text)">se desconectaron para protegerse</b>.</p>
+    <p class="lead t mw" data-b="1" style="margin-top:1.6vh;max-width:min(1400px,86vw)">Una actualización de rutina en una red de otro país mandó una avalancha de información. Unos 90 routers superaron un límite de seguridad configurado de fábrica y <b style="color:var(--text)">se desconectaron para protegerse</b>.</p>
   </div>
   <div class="bottom center">
     <div class="fx" data-b="1"><div class="rcount" id="rcount">90</div><div style="color:var(--muted);font:500 clamp(14px,1.2vw,24px) var(--body)">routers conectados</div></div>
@@ -429,10 +432,10 @@ body.presenting #nav:hover{opacity:1}
 
 <!-- 8 · CIERRE -->
 <section class="scene center" id="s8" data-title="Cierre">
-  <div class="stackgrid mw">
+  <div class="stackgrid mw scrim">
     <div class="gap" data-b="0"><p class="h3 t muted">Cuando un sistema falla, ¿a quién protege?</p><p class="h1 t" data-delay="1.4">A sus <span class="red">routers</span>.</p></div>
     <div class="gap" data-b="1"><p class="h1 t">¿Y quién nos protege<br><span class="red">a nosotros</span>?</p></div>
-    <div class="gap" data-b="2"><p class="h3 t">En 2025, el número de emergencias de Optus volvió a fallar.</p><p class="h1 t red" data-delay="1.2">Murieron al menos tres personas.</p></div>
+    <div class="gap" data-b="2"><p class="h3 t">En 2025, el número de emergencias de Optus volvió a fallar.</p><p class="h1 t" data-delay="1.2">Murieron al menos <span style="color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.12em">tres personas</span>.</p></div>
     <div class="gap" data-b="3"><p class="h3 t muted">Nos protege alguien que nunca vamos a conocer:</p><p class="h1 t" data-delay="1.2">alguien que pensó en nosotros <span class="red">antes del peor día</span>.</p></div>
     <div class="gap" data-b="4"><p class="h3 t muted">Estamos estudiando para escribir esa respuesta.<br>Queremos que diga:</p><p class="h1 t" data-delay="1.6" style="font-size:clamp(70px,12vw,210px)">a <span class="red">ustedes</span>.</p></div>
   </div>
@@ -440,7 +443,7 @@ body.presenting #nav:hover{opacity:1}
 
 <!-- 9 · FINAL -->
 <section class="scene center" id="s9" data-title="Explorá">
-  <div class="gap mw center">
+  <div class="gap mw center scrim">
     <div class="kicker fx" data-b="0+">DATA4QUALITY 2026 · UTN FRRe</div>
     <p class="h2 t" data-b="0+">Recorré la historia a tu ritmo</p>
     <div class="fx" data-b="0+" data-delay=".7"><div class="qr"><!--QR--></div></div>
@@ -655,15 +658,15 @@ SC[2]={beats:2,apply(b,c){
 /* --- un día sin red --- */
 const STOPS=[
  {m:245,title:'Todo se apaga',voz:'Trabajo de noche. Quise avisar en casa que salía. El mensaje no salió. Pensé que era mi teléfono.',
-  fact:'Sin aviso y en todo el país se cortaron internet, telefonía móvil y telefonía fija de la red de Optus.',optus:'Mientras tanto, en Optus: a las 4:37 el equipo de red ya trabaja en la falla. El primer comunicado público llega a las 6:33.'},
+  fact:'Sin aviso y en todo el país se cortaron internet, telefonía móvil y telefonía fija de la red de Optus.'},
  {m:360,title:'No hay cómo llegar',voz:'Llegué a la estación y no salía ningún tren. Quise pedir un auto por la aplicación. Tampoco.',
   fact:'Los trenes de Melbourne se detuvieron una hora: los conductores no podían hablar con el centro de control. Uber y 13Cabs no podían tomar reservas.'},
  {m:420,title:'Pedir ayuda',voz:'Me sentí mal. Marqué el 000 desde el teléfono fijo. No pasó nada.',
-  fact:'Optus confirmó que desde los teléfonos fijos no se podía llamar al número de emergencias.',optus:'Mientras tanto, en Optus: a las 7:02 avisa al regulador que el 000 está afectado. El público todavía no lo sabe.'},
+  fact:'Optus confirmó que desde los teléfonos fijos no se podía llamar al número de emergencias.'},
  {m:540,title:'Abrir el negocio',voz:'Abrí el local como todos los días. El posnet no funcionaba. La gente ya no lleva efectivo. Se iban.',
-  fact:'Cerca de la mitad de las terminales de pago no pudo pasarse a otro proveedor.',optus:'Caso real: un café en Melbourne perdió unos A$600 ese día (SBS News).'},
+  fact:'Cerca de la mitad de las terminales de pago no pudo pasarse a otro proveedor.'},
  {m:960,title:'Para la empresa, terminó',voz:'Cerré la caja. El día no volvió.',
-  fact:'Servicio restablecido para el 99 % de los clientes. Pero nadie sabía todavía cuántas personas habían intentado llamar a emergencias sin lograrlo.',optus:'Ese número tardaría un año en conocerse.'}];
+  fact:'Servicio restablecido para el 99 % de los clientes. Pero nadie sabía todavía cuántas personas habían intentado llamar a emergencias sin lograrlo. Ese número tardaría un año en conocerse.'}];
 
 /* escenas animadas de cada parada */
 (()=>{const g=$('#vig .v:nth-child(3) .keys');let h='';const K=['1','2','3','4','5','6','7','8','9','','0',''];
@@ -743,20 +746,20 @@ const day=(()=>{
   function showVig(i){V.forEach((v,j)=>{if(j===i){gsap.fromTo(v,{autoAlpha:0,scale:.94},{autoAlpha:1,scale:1,duration:.9,ease:'expo.out'});VTL[j].restart();}
     else if(+getComputedStyle(v).opacity>0){gsap.to(v,{autoAlpha:0,scale:.96,duration:.45,ease:'power2.in',onComplete:()=>VTL[j].pause()});}});}
   function showLevel(lv){
-    const s=STOPS[curI],vo=$('#dvoice'),fa=$('#dfact'),op=$('#doptus');
+    const s=STOPS[curI],vo=$('#dvoice'),fa=$('#dfact');
     if(lv>=1&&curLv<1){if(split)split.revert();vo.innerHTML=`<span class="q">“</span>${s.voz}<span class="q">”</span>`;gsap.set(vo,{autoAlpha:1});
       split=SplitText.create(vo,{type:'words',mask:'words'});gsap.fromTo(split.words,{yPercent:110},{yPercent:0,duration:1,ease:'expo.out',stagger:.035});}
     if(lv<1&&curLv>=1)gsap.to(vo,{autoAlpha:0,duration:.3});
-    if(lv>=2&&curLv<2){fa.textContent=s.fact;op.textContent=s.optus||'';op.style.display=s.optus?'':'none';
-      gsap.fromTo([fa,op],{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:1,ease:'expo.out',stagger:.25});}
-    if(lv<2&&curLv>=2)gsap.to([fa,op],{autoAlpha:0,duration:.3});
+    if(lv>=2&&curLv<2){fa.textContent=s.fact;
+      gsap.fromTo([fa],{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:1,ease:'expo.out',stagger:.25});}
+    if(lv<2&&curLv>=2)gsap.to([fa],{autoAlpha:0,duration:.3});
     curLv=lv;}
   function setStop(i,lv){
-    if(i!==curI){curI=i;curLv=-1;gsap.set(['#dvoice','#dfact','#doptus'],{autoAlpha:0});
+    if(i!==curI){curI=i;curLv=-1;gsap.set(['#dvoice','#dfact'],{autoAlpha:0});
       const t=$('#dtitle');t.textContent=STOPS[i].title;gsap.fromTo(t,{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.8,ease:'expo.out'});showVig(i);}
     showLevel(lv);}
   function goStop(i,lv,first){stop();gsap.killTweensOf(st);const target=STOPS[i].m;
-    if(i!==curI&&Math.abs(st.m-target)>.5&&!first){gsap.to(['#dtitle','#dvoice','#dfact','#doptus'],{autoAlpha:0,duration:.3});
+    if(i!==curI&&Math.abs(st.m-target)>.5&&!first){gsap.to(['#dtitle','#dvoice','#dfact'],{autoAlpha:0,duration:.3});
       gsap.to(st,{m:target,duration:1.5,ease:'power2.inOut',onUpdate:render,onComplete:()=>setStop(i,lv)});}
     else{st.m=target;render();setStop(i,lv);}}
   function syncB(i){if(S===3&&B<15){const nb=i*3+2;if(B!==nb){B=nb;history.replaceState(null,'','#3.'+nb);}}}
@@ -788,9 +791,9 @@ SC[3]={beats:18,apply(b,c){
 /* --- routers --- */
 const net=(()=>{
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const N=90,nodes=[],edges=[],parts=[];
-  while(nodes.length<N){const a=rnd()*6.283,rr=Math.sqrt(rnd()),x=.6+Math.cos(a)*rr*.33,y=.5+Math.sin(a)*rr*.45;
-    if(nodes.every(n=>(n.x-x)**2+((n.y-y)*.55)**2>.0018))nodes.push({x,y,load:0,cap:5+rnd()*6,on:true,off:0,ph:rnd()*6.28});}
+  const N=90,nodes=[],edges=[],parts=[];let tries=0;
+  while(nodes.length<N){const a=rnd()*6.283,rr=Math.sqrt(rnd()),x=.6+Math.cos(a)*rr*.33,y=.46+Math.sin(a)*rr*.37;
+    if(nodes.every(n=>(n.x-x)**2+((n.y-y)*.55)**2>.0013)||tries++>4000)nodes.push({x,y,load:0,cap:5+rnd()*6,on:true,off:0,ph:rnd()*6.28});}
   nodes.forEach((n,i)=>{nodes.map((m,j)=>[j,(m.x-n.x)**2+(m.y-n.y)**2]).filter(d=>d[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3)
     .forEach(([j])=>{if(!edges.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))edges.push([i,j]);});});
   const SRC={x:.06,y:.5},links=nodes.map((n,i)=>[i,n.x]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(d=>d[0]);
@@ -800,38 +803,39 @@ const net=(()=>{
   function frame(now){
     const dt=Math.min(50,now-last)/1000;last=now;const{x,w,h}=g,X=v=>v*w,Y=v=>v*h;
     if(phase==='ok'&&parts.length<90&&Math.random()<.95){const e=edges[(Math.random()*edges.length)|0];spawn(nodes[e[0]],e[1],false,.5+Math.random()*.5);}
-    if(phase==='flood'){const el=(now-t0)/1000;for(let s=0;s<(el<3?6:2);s++)spawn(SRC,links[(Math.random()*links.length)|0],true,.8+Math.random()*.8);
-      if(el>2.4)nodes.forEach(n=>{if(n.on&&Math.random()<.03){n.on=false;n.off=now;}});}
+    if(phase==='flood'){const el=(now-t0)/1000;if(Math.random()<(el<10?.55:.25))spawn(SRC,links[(Math.random()*links.length)|0],true,.45+Math.random()*.35);
+      nodes.forEach(n=>{n.heat=clamp(1-(n.offAt-el)/2.8);if(n.on&&el>=n.offAt){n.on=false;n.off=now;}});}
     x.clearRect(0,0,w,h);x.globalAlpha=dim.v;
     for(const[a,b]of edges){const A=nodes[a],B=nodes[b],live=A.on&&B.on;x.lineWidth=1;
       x.strokeStyle=live?'rgba(47,210,122,.22)':'rgba(255,59,48,.06)';x.beginPath();x.moveTo(X(A.x),Y(A.y));x.lineTo(X(B.x),Y(B.y));x.stroke();}
     if(phase!=='ok'){const gr=x.createLinearGradient(X(SRC.x),0,X(.3),0);gr.addColorStop(0,'rgba(255,59,48,.55)');gr.addColorStop(1,'rgba(255,59,48,.05)');x.strokeStyle=gr;
       for(const i of links){x.beginPath();x.moveTo(X(SRC.x),Y(SRC.y));x.lineTo(X(nodes[i].x),Y(nodes[i].y));x.stroke();}}
     x.globalCompositeOperation='lighter';
-    for(let p=parts.length-1;p>=0;p--){const q=parts[p],T=nodes[q.to];q.k+=dt*q.spd*2;
-      if(q.k>=1){parts.splice(p,1);if(q.bad&&T.on){T.load++;if(T.load>T.cap){T.on=false;T.off=now;}
-        else{const nb=adj[q.to].filter(j=>nodes[j].on);for(let c=0;c<Math.min(2,nb.length);c++)spawn(T,nb[(Math.random()*nb.length)|0],true,.8+Math.random()*.8);}}continue;}
+    for(let p=parts.length-1;p>=0;p--){const q=parts[p],T=nodes[q.to];q.k+=dt*q.spd*1.4;
+      if(q.k>=1){parts.splice(p,1);if(q.bad&&T.on){
+        if(Math.random()<.5){const nb=adj[q.to].filter(j=>nodes[j].on);for(let c=0;c<Math.min(2,nb.length);c++)spawn(T,nb[(Math.random()*nb.length)|0],true,.8+Math.random()*.8);}}continue;}
       const k=eio(q.k),px=X(q.fx+(T.x-q.fx)*k),py=Y(q.fy+(T.y-q.fy)*k),sz=q.bad?16:10;
       x.drawImage(q.bad?GLOW_R:GLOW_G,px-sz/2,py-sz/2,sz,sz);}
     let alive=0;const r=Math.max(3.4,w*.0052);
     for(const n of nodes){const cx=X(n.x),cy=Y(n.y);
-      if(n.on){alive++;const l=Math.min(1,n.load/n.cap),pul=.85+.15*Math.sin(now*.003+n.ph);
+      if(n.on){alive++;const l=n.heat||0,pul=.85+.15*Math.sin(now*.003+n.ph);
         x.drawImage(l>.45?GLOW_R:GLOW_G,cx-r*4,cy-r*4,r*8,r*8);
         x.globalCompositeOperation='source-over';x.fillStyle=l>.45?`rgb(255,${(200-140*l)|0},${(120-70*l)|0})`:`rgba(47,210,122,${pul})`;
         x.beginPath();x.arc(cx,cy,r,0,6.283);x.fill();x.globalCompositeOperation='lighter';}
-      else{const k=Math.min(1,(now-n.off)/700);x.globalCompositeOperation='source-over';
+      else{const k=Math.min(1,(now-n.off)/1300);x.globalCompositeOperation='source-over';
         x.strokeStyle=`rgba(255,59,48,${.9-.6*k})`;x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,r+(1-k)*14,0,6.283);x.stroke();
         x.fillStyle='#17171b';x.beginPath();x.arc(cx,cy,r*.85,0,6.283);x.fill();x.globalCompositeOperation='lighter';}}
     x.globalCompositeOperation='source-over';
     x.fillStyle=phase==='ok'?'#4f4f58':'#ff3b30';x.beginPath();x.arc(X(SRC.x),Y(SRC.y),9,0,6.283);x.fill();
-    x.fillStyle='#8f8f99';x.font=`600 ${Math.max(12,w*.011)|0}px Inter,sans-serif`;x.textAlign='center';x.fillText('Red de otro país',X(SRC.x),Y(SRC.y)+30);
-    x.fillText('Núcleo de la red de Optus',X(.6),Y(.99));x.globalAlpha=1;
+    x.fillStyle='#d6d6dc';x.font=`700 ${Math.max(18,w*.017)|0}px Inter,sans-serif`;x.textAlign='center';x.fillText('Red de otro país',X(SRC.x)+w*.02,Y(SRC.y)+Math.max(40,w*.034));
+    x.textBaseline='bottom';x.fillText('Núcleo de la red de Optus',X(.6),h-2);x.textBaseline='alphabetic';x.globalAlpha=1;
     const rc=$('#rcount');rc.textContent=alive;rc.style.color=alive<N?'var(--red)':'';
     if(run)raf=requestAnimationFrame(frame);
   }
   return{layout(){g=sizeCanvas($('#routers'));},
-    start(p){if(p==='ok'){nodes.forEach(n=>{n.on=true;n.load=0;});parts.length=0;}
-      if(p==='flood'&&phase==='flood'){}else{phase=p;t0=performance.now();}
+    start(p){if(p==='ok'){nodes.forEach(n=>{n.on=true;n.load=0;n.heat=0;});parts.length=0;}
+      if(p==='flood'&&phase==='flood'){}else{phase=p;t0=performance.now();
+        if(p==='flood'){const ord=nodes.map((n,i)=>[i,Math.hypot(n.x-SRC.x,(n.y-SRC.y)*.6)+Math.random()*.08]).sort((a,b)=>a[1]-b[1]);ord.forEach(([i],r)=>nodes[i].offAt=1.8+r*.12);}}
       if(!run){run=true;last=performance.now();raf=requestAnimationFrame(frame);}},
     dim(v){gsap.to(dim,{v,duration:1.2,ease:'power2.inOut'});},
     stop(){run=false;cancelAnimationFrame(raf);}};
@@ -890,7 +894,7 @@ $('#toggle').addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)
 SC[7]={beats:2,apply(){field.alpha(0,.8);}};
 SC[8]={beats:5,apply(b,c){
   if(c.enter){field.morph(MAP_FULL,2.4);field.wave(COL.red,null,1);}
-  if(b<4){field.alpha(.16,1.4);if(c.prevB===4)field.wave(COL.red,null,1.2);}
+  if(b<4){field.alpha(b===2?.06:.12,1.4);if(c.prevB===4)field.wave(COL.red,null,1.2);}
   if(b===4){field.alpha(.2,2.4);field.wave(COL.warm,[field.w/2,field.h/2],3.2);}
 }};
 SC[9]={beats:1,apply(b,c){if(c.enter){field.morph(MAP_FULL,2);field.wave(COL.white,null,1.4);field.alpha(.12,1.6);}}};
