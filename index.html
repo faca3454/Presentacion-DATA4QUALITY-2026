@@ -66,8 +66,11 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 /* evidencia */
 #s2 .top{position:absolute;top:7vh;left:0;right:0}
 #s2 .bigcount{font:800 clamp(44px,6vw,104px)/1 var(--head);letter-spacing:-.04em;color:var(--red);font-variant-numeric:tabular-nums}
-#s2 .gridlabel{position:absolute;left:0;right:0;top:calc(47vh + 11.3vw);text-align:center}
-#s2 .bottom{position:absolute;left:0;right:0;bottom:9vh}
+#s2 .gridlabel{position:absolute;left:0;right:0;top:calc(47vh + 11.3vw);display:flex;justify-content:center}
+.legend2{display:inline-flex;align-items:center;gap:.7em;padding:.55em 1.2em;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(20,20,24,.8);font:500 clamp(16px,1.4vw,30px)/1 var(--body);color:#dcdce2;letter-spacing:.01em}
+.legend2 b{font-weight:800;color:var(--text)}
+.legdot{width:.62em;height:.62em;border-radius:50%;background:var(--red);box-shadow:0 0 14px rgba(255,59,48,.75)}
+#s2 .bottom{position:absolute;left:0;right:0;bottom:7vh}
 .stats{display:flex;justify-content:center;gap:clamp(18px,4vw,70px)}
 .stat b{display:block;font:800 clamp(28px,3.3vw,56px)/1 var(--head);letter-spacing:-.03em}
 .stat span{display:block;margin-top:8px;font:400 clamp(14px,1.25vw,26px)/1.4 var(--body);color:var(--muted);max-width:18em}
@@ -237,7 +240,7 @@ body.presenting #nav:hover{opacity:1}
     <div class="fx" data-b="0+" data-delay=".4"><div class="bigcount"><span id="c102">0</span> millones</div></div>
     <p class="lead t" data-b="0+" data-delay=".9">de personas sin teléfono ni internet · unas 9 veces la población del Chaco</p>
   </div>
-  <p class="gridlabel fx" style="font:500 clamp(13px,1.05vw,20px) var(--body);color:var(--muted)" data-b="0+" data-delay="2.2">Cada punto representa a unas 10.000 personas</p>
+  <div class="gridlabel fx" id="glabel" data-b="0+" data-delay="2.2"><span class="legend2"><span class="legdot"></span><span>Cada punto = <b>10.000 personas</b></span></span></div>
   <div class="bottom stackgrid">
     <div class="stats fx" data-b="0" data-delay="2.6">
       <div class="stat"><b>400.000</b><span>empresas afectadas</span></div>
@@ -672,7 +675,7 @@ function prev(){const now=performance.now();if(now-lock<260)return;lock=now;B>0?
    ESCENAS
    ========================================================= */
 const MAP_FULL={type:'map',cx:.5,cy:.52,h:.84}, MAP_LOW={type:'map',cx:.5,cy:.66,h:.56};
-const GRID_EVID={type:'grid',cx:.5,cy:.47,w:.6,maxh:.38}, GRID_MONEY={type:'grid',cx:.5,cy:.52,w:.66,maxh:.42};
+const GRID_EVID={type:'grid',cx:.5,cy:.45,w:.58,maxh:.35}, GRID_MONEY={type:'grid',cx:.5,cy:.52,w:.66,maxh:.42};
 
 SC[0]={beats:1,apply(b,c){if(c.enter){const f=field.form();
   if(!f||f.type!=='map'||f.cy!==MAP_FULL.cy){field.morph(MAP_FULL,c.prevB<0&&!f?3.2:2.2);} field.wave(COL.white,null,1.2); field.alpha(.3,2.4);}}};
@@ -685,8 +688,10 @@ SC[1]={beats:4,apply(b,c){
     if(c.prevB<1)field.wave(COL.red,field.origin(AU.syd[0],AU.syd[1]),2.2);field.alpha(b>=2?.2:1,1.4);}
 }};
 
+function placeGridLabel(){const W=innerWidth,H=innerHeight,ww=Math.min(GRID_EVID.w*W,GRID_EVID.maxh*H*51/20),hb=ww*20/51;$('#glabel').style.top=(GRID_EVID.cy*H+hb/2+H*.03)+'px';}
+addEventListener('resize',placeGridLabel);placeGridLabel();
 SC[2]={beats:2,apply(b,c){
-  if(c.enter){field.morph(GRID_EVID,2.4);field.wave(COL.red,null,1.2);field.alpha(1,1);const e=$('#c102');e.textContent='0';
+  if(c.enter){placeGridLabel();field.morph(GRID_EVID,2.4);field.wave(COL.red,null,1.2);field.alpha(1,1);const e=$('#c102');e.textContent='0';
     gsap.delayedCall(.6,()=>numTo(e,10.2,{dur:2.4,dec:1}));}
   field.alpha(b===1?.28:1,1);
 }};
