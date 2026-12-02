@@ -126,9 +126,9 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .knob:active{cursor:grabbing}
 
 /* routers */
-#routers{position:absolute;left:4vw;top:30vh;width:92vw;height:47vh}
+#routers{position:absolute;left:4vw;top:31vh;width:92vw;height:56vh}
 #s4 .top{position:absolute;top:7vh;left:0;right:0}
-#s4 .bottom{position:absolute;bottom:8vh;left:0;right:0}
+#s4 .bottom{position:absolute;top:48vh;right:7vw;left:auto;text-align:center}
 .rcount{font:800 clamp(48px,min(5.4vw,9.61vh),360px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #s4 .over{position:absolute;inset:0}
 
@@ -860,12 +860,15 @@ SC[3]={beats:8,apply(b,c){
 /* --- routers --- */
 const net=(()=>{
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const N=90,nodes=[],edges=[],parts=[];let tries=0;
-  while(nodes.length<N){const a=rnd()*6.283,rr=Math.sqrt(rnd()),x=.6+Math.cos(a)*rr*.33,y=.46+Math.sin(a)*rr*.37;
-    if(nodes.every(n=>(n.x-x)**2+((n.y-y)*.55)**2>.0013)||tries++>4000)nodes.push({x,y,load:0,cap:5+rnd()*6,on:true,off:0,ph:rnd()*6.28});}
-  nodes.forEach((n,i)=>{nodes.map((m,j)=>[j,(m.x-n.x)**2+(m.y-n.y)**2]).filter(d=>d[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3)
+  const N=90,nodes=[],edges=[],parts=[],A=AU.aspect;
+  /* 90 routers repartidos sobre el mapa de Australia (muestreo del punto más lejano) */
+  {const P=AU.pts,d=new Float32Array(P.length).fill(1e9);let k=Math.floor(P.length*.45);
+   for(let n=0;n<N;n++){const q=P[k];nodes.push({mx:q[0],my:q[1],x:0,y:0,load:0,on:true,off:0,ph:rnd()*6.28});
+     let best=0,bi=0;P.forEach((p,i)=>{const dd=(p[0]-q[0])**2+((p[1]-q[1])*A)**2;if(dd<d[i])d[i]=dd;if(d[i]>best){best=d[i];bi=i;}});k=bi;}}
+  nodes.forEach((n,i)=>{nodes.map((m,j)=>[j,(m.mx-n.mx)**2+((m.my-n.my)*A)**2]).filter(d=>d[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,3)
     .forEach(([j])=>{if(!edges.some(e=>(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)))edges.push([i,j]);});});
-  const SRC={x:.06,y:.5},links=nodes.map((n,i)=>[i,n.x]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(d=>d[0]);
+  const MAP=AU.pts.map(p=>{let b=0,bd=1e9;nodes.forEach((n,i)=>{const dd=(n.mx-p[0])**2+((n.my-p[1])*A)**2;if(dd<bd){bd=dd;b=i;}});return[p[0],p[1],b];});
+  const SRC={x:.05,y:.42};let links=[];
   const adj=nodes.map(()=>[]);edges.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a);});
   let g,raf=0,phase='ok',t0=0,last=0,run=false,dim={v:1};
   const spawn=(f,to,bad,spd)=>parts.push({fx:f.x,fy:f.y,to,k:0,bad,spd});
@@ -875,6 +878,9 @@ const net=(()=>{
     if(phase==='flood'){const el=(now-t0)/1000;if(Math.random()<(el<10?.55:.25))spawn(SRC,links[(Math.random()*links.length)|0],true,.45+Math.random()*.35);
       nodes.forEach(n=>{n.heat=clamp(1-(n.offAt-el)/2.8);if(n.on&&el>=n.offAt){n.on=false;n.off=now;}});}
     x.clearRect(0,0,w,h);x.globalAlpha=dim.v;
+    {const on=new Path2D(),off=new Path2D(),mr=Math.max(1.6,g.mw*AU.cell*.3);
+     for(const m of MAP){const px=g.ox+m[0]*g.mw,py=g.oy+m[1]*g.mh;const pa=nodes[m[2]].on?on:off;pa.moveTo(px+mr,py);pa.arc(px,py,mr,0,6.283);}
+     x.fillStyle='rgba(47,210,122,.26)';x.fill(on);x.fillStyle='rgba(255,59,48,.2)';x.fill(off);}
     for(const[a,b]of edges){const A=nodes[a],B=nodes[b],live=A.on&&B.on;x.lineWidth=1;
       x.strokeStyle=live?'rgba(47,210,122,.22)':'rgba(255,59,48,.06)';x.beginPath();x.moveTo(X(A.x),Y(A.y));x.lineTo(X(B.x),Y(B.y));x.stroke();}
     if(phase!=='ok'){const gr=x.createLinearGradient(X(SRC.x),0,X(.3),0);gr.addColorStop(0,'rgba(255,59,48,.55)');gr.addColorStop(1,'rgba(255,59,48,.05)');x.strokeStyle=gr;
@@ -897,11 +903,14 @@ const net=(()=>{
     x.globalCompositeOperation='source-over';
     x.fillStyle=phase==='ok'?'#4f4f58':'#ff3b30';x.beginPath();x.arc(X(SRC.x),Y(SRC.y),9,0,6.283);x.fill();
     x.fillStyle='#d6d6dc';x.font=`700 ${Math.max(18,w*.017)|0}px Inter,sans-serif`;x.textAlign='left';x.fillText('Red de otro país',Math.max(6,X(SRC.x)-w*.02),Y(SRC.y)+Math.max(40,w*.034));x.textAlign='center';
-    x.textBaseline='bottom';x.fillText('Núcleo de la red de Optus',X(.6),h-2);x.textBaseline='alphabetic';x.globalAlpha=1;
+    x.textBaseline='bottom';x.fillText('Red de Optus en Australia',g.ox+g.mw/2,h-2);x.textBaseline='alphabetic';x.globalAlpha=1;
     const rc=$('#rcount');rc.textContent=alive;rc.style.color=alive<N?'var(--red)':'';
     if(run)raf=requestAnimationFrame(frame);
   }
-  return{layout(){g=sizeCanvas($('#routers'));},
+  return{layout(){g=sizeCanvas($('#routers'));let mh=g.h*.9,mw=mh/A;if(mw>g.w*.62){mw=g.w*.62;mh=mw*A;}
+      g.mw=mw;g.mh=mh;g.ox=g.w*.52-mw/2;g.oy=(g.h-mh)/2-g.h*.02;
+      nodes.forEach(n=>{n.x=(g.ox+n.mx*mw)/g.w;n.y=(g.oy+n.my*mh)/g.h;});
+      links=nodes.map((n,i)=>[i,n.x]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(d=>d[0]);},
     start(p){if(p==='ok'){nodes.forEach(n=>{n.on=true;n.load=0;n.heat=0;});parts.length=0;}
       if(p==='flood'&&phase==='flood'){}else{phase=p;t0=performance.now();
         if(p==='flood'){const ord=nodes.map((n,i)=>[i,Math.hypot(n.x-SRC.x,(n.y-SRC.y)*.6)+Math.random()*.08]).sort((a,b)=>a[1]-b[1]);ord.forEach(([i],r)=>nodes[i].offAt=1.8+r*.12);}}
