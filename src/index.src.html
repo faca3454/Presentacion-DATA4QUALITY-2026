@@ -169,17 +169,17 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 /* QR finales */
 .qrhero{display:grid;grid-template-columns:auto auto;gap:5vw;align-items:center;justify-content:center}
 .qr.qrL{width:min(30vw,48vh);padding:min(1.4vw,2.5vh);border-radius:min(1.6vw,2.8vh)}
-.url{font:600 clamp(14px,min(1.3vw,2.31vh),60px) var(--body);color:var(--muted);letter-spacing:.02em}
+.url{font:600 clamp(16px,min(1.6vw,2.85vh),64px) var(--body);color:#c9c9d1;letter-spacing:.02em}
 .qrpair{display:flex;gap:4vw;justify-content:center;margin-top:3vh}
 .qrcard{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:1.6vw 1.8vw;align-items:center;text-decoration:none;
   border:1px solid var(--line);background:var(--panel);border-radius:28px;padding:2vw;transition:border-color .4s,transform .6s cubic-bezier(.2,.9,.2,1)}
 .qrcard:hover{border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
 .qrcard>div:last-child{grid-column:1/3;text-align:left}
 .qrcard b{display:block;font:800 clamp(20px,min(2.2vw,3.9vh),90px)/1.1 var(--head);letter-spacing:-.02em}
-.qrcard span{display:block;margin-top:.5vh;font:500 clamp(13px,min(1.1vw,1.96vh),44px) var(--body);color:var(--muted)}
-.qthumb{width:min(13vw,24vh);aspect-ratio:3200/3280;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.qrcard span{display:block;margin-top:.6vh;font:500 clamp(15px,min(1.4vw,2.5vh),56px) var(--body);color:#c9c9d1}
+.qthumb{width:min(13vw,24vh);aspect-ratio:3200/3280;border-radius:12px;object-fit:contain;background:#0b0b0e;border:1px solid var(--line)}
 .qthumb.xls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:rgba(47,210,122,.06);padding:1vw;text-align:center}
-.qthumb.xls small{font:500 clamp(10px,min(.75vw,1.33vh),30px)/1.35 var(--body);color:var(--muted)}
+.qthumb.xls small{font:500 clamp(12px,min(1vw,1.78vh),40px)/1.35 var(--body);color:#c9c9d1}
 .qr.qrM{width:min(15vw,27vh);padding:min(.9vw,1.6vh);border-radius:min(1vw,1.8vh)}
 /* infografía */
 .infogrid{display:grid;grid-template-columns:auto auto;gap:5vw;align-items:center;justify-content:center}
@@ -190,12 +190,12 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 /* final y fuentes */
 .qr{background:#fff;border-radius:18px;padding:14px;width:clamp(150px,min(15vw,26.70vh),660px)}
 .qr svg{display:block;width:100%;height:auto}
-.links{display:flex;gap:20px;justify-content:center;font:600 14px var(--body)}
+.links{display:flex;gap:1.6em;justify-content:center;font:600 clamp(15px,min(1.25vw,2.2vh),50px) var(--body)}
 .links a{text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px}
-.srcs{columns:2;column-gap:48px;text-align:left;font:400 13.5px/1.55 var(--body);color:var(--muted);width:min(59.90vw,88vw)}
-.srcs li{break-inside:avoid;margin:0 0 9px 18px}
+.srcs{columns:2;column-gap:4vw;text-align:left;font:400 clamp(14px,min(1.08vw,1.92vh),44px)/1.5 var(--body);color:#c2c2ca;width:88vw}
+.srcs li{break-inside:avoid;margin:0 0 .75em 1.2em}
 .srcs a{color:var(--text);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
-.srcs h5{column-span:all;font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:8px 0 10px}
+.srcs h5{column-span:all;font:700 clamp(12px,min(.95vw,1.7vh),38px) var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:8px 0 10px}
 
 /* navegación */
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:30}
@@ -349,7 +349,7 @@ body.presenting #nav:hover{opacity:1}
           </svg>
         </div>
       </div>
-      <div class="dayside">
+      <div class="dayside fx" data-delay=".1">
         <div class="kicker">Un día sin red · hora de Sídney</div>
         <div class="dclock" id="dclock">04:05</div>
         <div class="dtitle" id="dtitle"></div>
@@ -378,7 +378,6 @@ body.presenting #nav:hover{opacity:1}
     <div class="stackgrid">
       <p class="h2 t" data-b="0-1">No fue un hackeo. No fue una tormenta.</p>
     </div>
-    <p class="lead t mw" data-b="1" style="margin-top:1.6vh;max-width:min(1400px,86vw)">Una actualización de rutina en una red de otro país mandó una avalancha de información. Unos 90 routers superaron un límite de seguridad configurado de fábrica y <b style="color:var(--text)">se desconectaron para protegerse</b>.</p>
   </div>
   <div class="bottom center">
     <div class="fx" data-b="1"><div class="rcount" id="rcount">90</div><div style="color:var(--muted);font:500 clamp(14px,1.2vw,24px) var(--body)">routers conectados</div></div>
@@ -491,7 +490,7 @@ body.presenting #nav:hover{opacity:1}
     <p class="h2 t" data-b="0+" data-delay=".2">La infografía y los datos, para que lo verifiquen.</p>
     <div class="qrpair">
       <a class="qrcard fx" data-b="0+" data-delay=".6" href="infografia.png" target="_blank" rel="noopener">
-        <img class="qthumb" src="infografia-vista.jpg" alt="" loading="lazy">
+        <img class="qthumb" src="infografia.png" alt="Vista previa de la infografía" loading="lazy">
         <div class="qr qrM"><!--QR2--></div>
         <div><b>Infografía</b><span>El caso entero en una sola imagen (PNG)</span></div>
       </a>
