@@ -166,6 +166,21 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .pill{font:800 clamp(11px,min(1vw,1.78vh),57px) var(--body);letter-spacing:.12em;text-transform:uppercase;padding:.6em 1.05em;border-radius:999px}
 .pill.ok{background:rgba(47,210,122,.14);color:var(--green)} .pill.ko{background:rgba(255,59,48,.16);color:var(--red)}
 
+/* QR finales */
+.qrhero{display:grid;grid-template-columns:auto auto;gap:5vw;align-items:center;justify-content:center}
+.qr.qrL{width:min(30vw,48vh);padding:min(1.4vw,2.5vh);border-radius:min(1.6vw,2.8vh)}
+.url{font:600 clamp(14px,min(1.3vw,2.31vh),60px) var(--body);color:var(--muted);letter-spacing:.02em}
+.qrpair{display:flex;gap:4vw;justify-content:center;margin-top:3vh}
+.qrcard{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:1.6vw 1.8vw;align-items:center;text-decoration:none;
+  border:1px solid var(--line);background:var(--panel);border-radius:28px;padding:2vw;transition:border-color .4s,transform .6s cubic-bezier(.2,.9,.2,1)}
+.qrcard:hover{border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
+.qrcard>div:last-child{grid-column:1/3;text-align:left}
+.qrcard b{display:block;font:800 clamp(20px,min(2.2vw,3.9vh),90px)/1.1 var(--head);letter-spacing:-.02em}
+.qrcard span{display:block;margin-top:.5vh;font:500 clamp(13px,min(1.1vw,1.96vh),44px) var(--body);color:var(--muted)}
+.qthumb{width:min(13vw,24vh);aspect-ratio:3200/3280;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.qthumb.xls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:rgba(47,210,122,.06);padding:1vw;text-align:center}
+.qthumb.xls small{font:500 clamp(10px,min(.75vw,1.33vh),30px)/1.35 var(--body);color:var(--muted)}
+.qr.qrM{width:min(15vw,27vh);padding:min(.9vw,1.6vh);border-radius:min(1vw,1.8vh)}
 /* infografía */
 .infogrid{display:grid;grid-template-columns:auto auto;gap:5vw;align-items:center;justify-content:center}
 .infoimg{display:block;height:min(80vh,52vw);aspect-ratio:3200/3280;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
@@ -199,7 +214,9 @@ body.presenting #nav:hover{opacity:1}
   .counter{flex-direction:column;align-items:center}
   .srcs{columns:auto}
   #s10{overflow-y:auto;justify-content:flex-start;padding-top:6vh}
-  .daygrid,.rview,.both,.infogrid{grid-template-columns:1fr}
+  .daygrid,.rview,.both,.infogrid,.qrhero{grid-template-columns:1fr}
+  .qrpair{flex-direction:column;gap:3vh}
+  .qr.qrL{width:60vw}
   .infoimg{height:46vh}
   .infotext{max-width:none}
   .vig{height:38vh}
@@ -454,27 +471,35 @@ body.presenting #nav:hover{opacity:1}
   </div>
 </section>
 
-<!-- 9 · FINAL -->
-<section class="scene center" id="s9" data-title="Explorá">
-  <div class="gap mw center scrim">
-    <div class="kicker fx" data-b="0+">DATA4QUALITY 2026 · UTN FRRe</div>
-    <p class="h2 t" data-b="0+">Recorré la historia a tu ritmo</p>
-    <div class="fx" data-b="0+" data-delay=".7"><div class="qr"><!--QR--></div></div>
-    <p class="tiny fx" data-b="0+" data-delay=".9">presentacion-data4quality-2026.vercel.app</p>
-    <div class="links fx" data-b="0+" data-delay="1.1"><a href="#10" data-go="10">Infografía</a><a href="#11" data-go="11">Fuentes y datos</a><a href="datos.csv" download>Descargar datos (CSV)</a></div>
+<!-- 9 · PRESENTACIÓN -->
+<section class="scene center" id="s9" data-title="La presentación">
+  <div class="qrhero scrim">
+    <div class="qrbig fx" data-b="0+" data-delay=".5"><div class="qr qrL"><!--QR--></div></div>
+    <div class="gap" style="text-align:left;max-width:40vw">
+      <div class="kicker fx" data-b="0+">DATA4QUALITY 2026 · UTN FRRe</div>
+      <p class="h2 t" data-b="0+" data-delay=".2">Llevate la presentación.</p>
+      <p class="lead bright t" data-b="0+" data-delay=".7">Escaneá el código y recorré la historia a tu ritmo: el día hora por hora, los routers, el dinero y los dos informes.</p>
+      <p class="url fx" data-b="0+" data-delay="1">presentacion-data4quality-2026.vercel.app</p>
+    </div>
   </div>
 </section>
 
-<!-- 10 · INFOGRAFÍA -->
-<section class="scene center" id="s10" data-title="Infografía">
-  <div class="infogrid">
-    <a class="infoimg fx" data-b="0+" href="infografia.png" target="_blank" rel="noopener"><img src="infografia-vista.jpg" alt="Infografía: la caída de Optus en un solo gráfico" loading="lazy"></a>
-    <div class="gap infotext">
-      <div class="kicker fx" data-b="0+" data-delay=".3">Infografía</div>
-      <p class="h2 t" data-b="0+" data-delay=".4">El caso entero,<br>en una sola imagen.</p>
-      <div class="fx" data-b="0+" data-delay=".9"><div class="qr"><!--QR2--></div></div>
-      <p class="lead fx" data-b="0+" data-delay="1.1">Escaneá el código para descargarla.</p>
-      <div class="links fx" data-b="0+" data-delay="1.2" style="justify-content:flex-start"><a href="infografia.png" download>Descargar infografía (PNG)</a></div>
+<!-- 10 · MATERIALES -->
+<section class="scene center" id="s10" data-title="Infografía y datos">
+  <div class="center gap">
+    <div class="kicker fx" data-b="0+">Materiales</div>
+    <p class="h2 t" data-b="0+" data-delay=".2">La infografía y los datos, para que lo verifiquen.</p>
+    <div class="qrpair">
+      <a class="qrcard fx" data-b="0+" data-delay=".6" href="infografia.png" target="_blank" rel="noopener">
+        <img class="qthumb" src="infografia-vista.jpg" alt="" loading="lazy">
+        <div class="qr qrM"><!--QR2--></div>
+        <div><b>Infografía</b><span>El caso entero en una sola imagen (PNG)</span></div>
+      </a>
+      <a class="qrcard fx" data-b="0+" data-delay=".9" href="dataset-optus-2023.xlsx" download>
+        <div class="qthumb xls"><svg viewBox="0 0 48 48" width="60%" fill="none" stroke="#2fd27a" stroke-width="2.4" stroke-linejoin="round"><path d="M12 4h17l9 9v31H12z"/><path d="M29 4v9h9"/><path d="M18 24h14M18 31h14M18 38h14M25 21v20"/></svg><small>7 hojas · cronología, cifras, llamadas al 000, 2023 vs 2025, fiabilidad, fuentes</small></div>
+        <div class="qr qrM"><!--QR3--></div>
+        <div><b>Dataset</b><span>Todas las cifras con su fuente (Excel)</span></div>
+      </a>
     </div>
   </div>
 </section>
