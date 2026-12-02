@@ -166,6 +166,12 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .pill{font:800 clamp(11px,min(1vw,1.78vh),57px) var(--body);letter-spacing:.12em;text-transform:uppercase;padding:.6em 1.05em;border-radius:999px}
 .pill.ok{background:rgba(47,210,122,.14);color:var(--green)} .pill.ko{background:rgba(255,59,48,.16);color:var(--red)}
 
+/* infografía */
+.infogrid{display:grid;grid-template-columns:auto auto;gap:5vw;align-items:center;justify-content:center}
+.infoimg{display:block;height:min(80vh,52vw);aspect-ratio:3200/3280;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.infoimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+.infoimg:hover img{transform:scale(1.03)}
+.infotext{text-align:left;max-width:32vw}
 /* final y fuentes */
 .qr{background:#fff;border-radius:18px;padding:14px;width:clamp(150px,min(15vw,26.70vh),660px)}
 .qr svg{display:block;width:100%;height:auto}
@@ -193,7 +199,9 @@ body.presenting #nav:hover{opacity:1}
   .counter{flex-direction:column;align-items:center}
   .srcs{columns:auto}
   #s10{overflow-y:auto;justify-content:flex-start;padding-top:6vh}
-  .daygrid,.rview,.both{grid-template-columns:1fr}
+  .daygrid,.rview,.both,.infogrid{grid-template-columns:1fr}
+  .infoimg{height:46vh}
+  .infotext{max-width:none}
   .vig{height:38vh}
   #chapter{display:none}
   .mark span{display:none}
@@ -220,11 +228,11 @@ body.presenting #nav:hover{opacity:1}
   <div style="position:absolute;top:6vh;left:0;right:0" class="center">
     <div class="stackgrid">
       <div class="center" data-b="0-1">
-        <div class="clock fx" id="clock"><span>04:0</span><span class="roll"><span id="rl"><span>4</span><span>5</span></span></span></div>
+        <div class="clock fx" id="clock" data-delay="1.7"><span>04:0</span><span class="roll"><span id="rl"><span>4</span><span>5</span></span></span></div>
       </div>
     </div>
     <div class="stackgrid" style="margin-top:2vh">
-      <p class="lead t" data-b="0" data-delay=".5">Madrugada del miércoles 8 de noviembre de 2023</p>
+      <p class="lead t" data-b="0" data-delay="2.4">Madrugada del miércoles 8 de noviembre de 2023</p>
       <p class="h3 t" data-b="1">En todo el país, la red de Optus <span class="red">se apaga</span>.</p>
     </div>
   </div>
@@ -453,12 +461,26 @@ body.presenting #nav:hover{opacity:1}
     <p class="h2 t" data-b="0+">Recorré la historia a tu ritmo</p>
     <div class="fx" data-b="0+" data-delay=".7"><div class="qr"><!--QR--></div></div>
     <p class="tiny fx" data-b="0+" data-delay=".9">presentacion-data4quality-2026.vercel.app</p>
-    <div class="links fx" data-b="0+" data-delay="1.1"><a href="#10" data-go="10">Fuentes y datos</a><a href="datos.csv" download>Descargar datos (CSV)</a></div>
+    <div class="links fx" data-b="0+" data-delay="1.1"><a href="#10" data-go="10">Infografía</a><a href="#11" data-go="11">Fuentes y datos</a><a href="datos.csv" download>Descargar datos (CSV)</a></div>
   </div>
 </section>
 
-<!-- 10 · FUENTES -->
-<section class="scene center" id="s10" data-title="Fuentes">
+<!-- 10 · INFOGRAFÍA -->
+<section class="scene center" id="s10" data-title="Infografía">
+  <div class="infogrid">
+    <a class="infoimg fx" data-b="0+" href="infografia.png" target="_blank" rel="noopener"><img src="infografia-vista.jpg" alt="Infografía: la caída de Optus en un solo gráfico" loading="lazy"></a>
+    <div class="gap infotext">
+      <div class="kicker fx" data-b="0+" data-delay=".3">Infografía</div>
+      <p class="h2 t" data-b="0+" data-delay=".4">El caso entero,<br>en una sola imagen.</p>
+      <div class="fx" data-b="0+" data-delay=".9"><div class="qr"><!--QR2--></div></div>
+      <p class="lead fx" data-b="0+" data-delay="1.1">Escaneá el código para descargarla.</p>
+      <div class="links fx" data-b="0+" data-delay="1.2" style="justify-content:flex-start"><a href="infografia.png" download>Descargar infografía (PNG)</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FUENTES -->
+<section class="scene center" id="s11" data-title="Fuentes">
   <div class="gap center">
     <div class="kicker fx" data-b="0+">Fuentes y datos</div>
     <ul class="srcs fx" data-b="0+" data-delay=".3">
@@ -911,7 +933,8 @@ SC[8]={beats:5,apply(b,c){
   if(b===4){field.alpha(.2,2.4);field.wave(COL.warm,[field.w/2,field.h/2],3.2);}
 }};
 SC[9]={beats:1,apply(b,c){if(c.enter){field.morph(MAP_FULL,2);field.wave(COL.white,null,1.4);field.alpha(.12,1.6);}}};
-SC[10]={beats:1,apply(){field.alpha(.06,1);}};
+SC[10]={beats:1,apply(){field.alpha(0,1);}};
+SC[11]={beats:1,apply(){field.alpha(.06,1);}};
 
 /* =========================================================
    CONTROLES
