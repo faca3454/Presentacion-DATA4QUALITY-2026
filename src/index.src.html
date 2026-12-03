@@ -455,10 +455,7 @@ body.presenting #nav:hover{opacity:1}
 <section class="scene center" id="s8" data-title="Cierre">
   <div class="stackgrid mw scrim">
     <div class="gap" data-b="0"><p class="h3 t muted">Cuando un sistema falla, ¿a quién protege?</p><p class="h1 t" data-delay="1.4">A sus <span class="red">routers</span>.</p></div>
-    <div class="gap" data-b="1"><p class="h1 t">¿Y quién nos protege<br><span class="red">a nosotros</span>?</p></div>
-    <div class="gap" data-b="2"><p class="h3 t">En septiembre de 2025, otra falla de Optus volvió a bloquear llamadas al 000.</p><p class="h1 fit t" data-delay="1.2">Al menos <span style="color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.12em">tres personas</span> que intentaron llamar fallecieron.</p><p class="lead t" data-delay="2.6">Todavía se investiga si la falla influyó en cada caso.</p></div>
-    <div class="gap" data-b="3"><p class="h3 t muted">Nos protege alguien que nunca vamos a conocer:</p><p class="h1 t" data-delay="1.2">alguien que pensó en nosotros <span class="red">antes del peor día</span>.</p></div>
-    <div class="gap" data-b="4"><p class="h3 t muted">Estamos estudiando para escribir esa respuesta.<br>Queremos que diga:</p><p class="h1 t" data-delay="1.6" style="font-size:clamp(70px,12vw,210px)">a <span class="red">ustedes</span>.</p></div>
+    <div class="gap" data-b="1"><p class="h1 t">¿Quién nos protege<br><span class="red">a nosotros</span>?</p></div>
   </div>
 </section>
 
@@ -952,10 +949,9 @@ SC[6]={beats:4,apply(b,c){
 $('#toggle').addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)go(6,+v);});
 
 SC[7]={beats:2,apply(){field.alpha(0,.8);}};
-SC[8]={beats:5,apply(b,c){
+SC[8]={beats:2,apply(b,c){
   if(c.enter){field.morph(MAP_FULL,2.4);field.wave(COL.red,null,1);}
-  if(b<4){field.alpha(b===2?.06:.12,1.4);if(c.prevB===4)field.wave(COL.red,null,1.2);}
-  if(b===4){field.alpha(.2,2.4);field.wave(COL.warm,[field.w/2,field.h/2],3.2);}
+  field.alpha(.12,1.4);
 }};
 SC[9]={beats:1,apply(b,c){if(c.enter)mapBg();}};
 function mapBg(){const f=field.form();if(!f||f!==MAP_FULL)field.morph(MAP_FULL,2);field.wave(COL.white,null,1.4);field.alpha(.12,1.6);}
