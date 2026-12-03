@@ -197,6 +197,12 @@ a{color:inherit} button{font:inherit;color:inherit;background:none;border:0;curs
 .srcs a{color:var(--text);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
 .srcs h5{column-span:all;font:700 clamp(12px,min(.95vw,1.7vh),38px) var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:8px 0 10px}
 
+/* llamada */
+.tapplay{position:fixed;left:50%;bottom:12vh;transform:translateX(-50%);display:none;z-index:25;font:700 clamp(14px,min(1.1vw,1.96vh),40px) var(--body);
+  color:var(--text);border:1px solid rgba(255,255,255,.25);background:rgba(20,20,24,.85);border-radius:999px;padding:.8em 1.6em}
+.tapplay.on{display:block}
+#s8 .scrim::before{transition:opacity 1.2s}
+#s8.eq .scrim::before{opacity:0}
 /* navegación */
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:30}
 #chapter{position:fixed;left:clamp(16px,min(2.4vw,4.27vh),102px);bottom:clamp(14px,2.6vh,26px);z-index:30;font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
@@ -455,8 +461,11 @@ body.presenting #nav:hover{opacity:1}
 <section class="scene center" id="s8" data-title="Cierre">
   <div class="stackgrid mw scrim">
     <div class="gap" data-b="0"><p class="h3 t muted">Cuando un sistema falla, ¿a quién protege?</p><p class="h1 t" data-delay="1.4">A sus <span class="red">routers</span>.</p></div>
-    <div class="gap" data-b="1"><p class="h1 t">¿Quién nos protege<br><span class="red">a nosotros</span>?</p></div>
+    <div class="gap" data-b="1"><p class="h3 t muted">Dos años después, otra falla de Optus bloqueó las llamadas a emergencias.</p><p class="h2 t" data-delay="1.6">Esa noche, cientos de personas marcaron <span class="red">pidiendo ayuda</span>.</p></div>
+    <div class="gap" data-b="3"><p class="h1 fit fx slow">“Dos de esas llamadas…</p><p class="h1 fit fx slow" data-delay="2.6">…nunca llegaron.”</p></div>
+    <div class="gap" data-b="4" data-delay="1.8"><p class="h1 t">¿Quién nos protege<br><span class="red">a nosotros</span>?</p></div>
   </div>
+  <button class="tapplay" id="tapplay">▶ Reproducir la llamada</button>
 </section>
 
 <!-- 9 · PRESENTACIÓN -->
@@ -525,6 +534,7 @@ body.presenting #nav:hover{opacity:1}
 <!--VENDOR-->
 <script>
 const AU=/*AU*/;
+const ENV=(()=>{const e=/*ENV*/;const b=atob(e.d),d=new Uint8Array(b.length);for(let i=0;i<b.length;i++)d[i]=b.charCodeAt(i);const pk=new Float32Array(e.n);for(let f=0;f<e.n;f++){let m=0;for(let k=0;k<e.nb;k++)m=Math.max(m,d[f*e.nb+k]);pk[f]=m/255;}return{fps:e.fps,nb:e.nb,n:e.n,d,pk};})();
 (async()=>{
 gsap.registerPlugin(SplitText,Draggable);
 await document.fonts.ready;
@@ -552,7 +562,7 @@ const field=(()=>{
   let x,w,h; const P=[];
   for(let i=0;i<N;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,fx:0,fy:0,tx:0,ty:0,
     dm:Math.random(),ph:Math.random()*6.283,c:COL.white.slice(),cf:COL.white.slice(),ct:COL.white,dw:Math.random()});
-  const M={t:1},Wv={t:1},F={a:0,r:2.5,cell:10},Cam={s:1,k:0},G={sub:0,gold:0,other:1};
+  const M={t:1},Wv={t:1},F={a:0,r:2.5,cell:10},Cam={s:1,k:0},G={sub:0,gold:0,other:1},EQ={on:0,t:0};
   const TI=10*COLS+25; let form=null;
   const rank=new Int32Array(10000).fill(1e9);{const idx=[...Array(10000).keys()];let s=3;
     for(let i=idx.length-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]];}idx.forEach((v,i)=>rank[v]=i);}
@@ -579,14 +589,21 @@ const field=(()=>{
   function frame(now){
     requestAnimationFrame(frame);
     if(F.a<.004&&G.sub<.004){if(!cleared){x.clearRect(0,0,w,h);cleared=true;lastKey='';}return;} cleared=false;
-    const key=[F.a,F.r,F.cell,Cam.s,Cam.k,G.sub,G.gold,G.other,M.t,Wv.t,w,h,window.LITE].join('|');
+    const key=[F.a,F.r,F.cell,Cam.s,Cam.k,G.sub,G.gold,G.other,M.t,Wv.t,w,h,window.LITE,EQ.on.toFixed(3),EQ.on>0.001?now:0].join('|');
     if(key===lastKey)return; lastKey=key;
     x.clearRect(0,0,w,h);
     const cx=w/2,cy=h/2,mt=M.t,wt=Wv.t,tg=P[TI];
     for(const p of P){
       if(mt<1){const k=eio(clamp((mt-p.dm*.32)/.68));p.x=lerp(p.fx,p.tx,k);p.y=lerp(p.fy,p.ty,k);}else{p.x=p.tx;p.y=p.ty;}
       if(wt<1){const k=ss(clamp((wt-p.dw*.72)/.28));for(let j=0;j<3;j++)p.c[j]=lerp(p.cf[j],p.ct[j],k);}else if(p.c!==p.ct){p.c[0]=p.ct[0];p.c[1]=p.ct[1];p.c[2]=p.ct[2];}
+      p.dc=p.c;
     }
+    if(EQ.on>0.001){const fr=Math.min(ENV.n-1,Math.max(0,Math.floor(EQ.t*ENV.fps))),Lo=Math.min(1,ENV.pk[fr]*.95),T=EQ.t,NC=30,lev=new Float32Array(NC);
+      for(let c=0;c<NC;c++)lev[c]=Lo*(.12+.88*Math.abs(Math.sin(c*.83+T*7.1)*Math.cos(c*.31-T*4.3)));
+      for(let i=0;i<N;i++){const p=P[i],q=AU.pts[i],L=lev[Math.min(NC-1,(q[0]*NC)|0)];
+        const tgt=clamp((L*1.15-(1-q[1]))*4),pl=p.lv||0;p.lv=pl+(tgt-pl)*(tgt>pl?.45:.08);
+        const e=EQ.on,l=p.lv;p.ec=p.ec||[0,0,0];
+        p.ec[0]=lerp(p.c[0],lerp(70,255,l),e);p.ec[1]=lerp(p.c[1],lerp(22,59,l),e);p.ec[2]=lerp(p.c[2],lerp(24,48,l),e);p.dc=p.ec;}}
     const fxp=cx+(tg.x-cx)*Cam.k,fyp=cy+(tg.y-cy)*Cam.k,S=Cam.s,R=Math.max(.6,F.r*S);
     const glow=S<1.6&&!window.LITE,groups=new Map();
     for(let i=0;i<N;i++){const p=P[i];
@@ -595,13 +612,13 @@ const field=(()=>{
       let a=F.a;
       if(i===TI)a*=1-G.sub; else a*=G.other;
       p.a=a;if(a<.01)continue;
-      if(wt<1||!p.cs)p.cs=`rgb(${p.c[0]|0},${p.c[1]|0},${p.c[2]|0})`;
+      if(wt<1||!p.cs||EQ.on>0.001||p.eqd){p.cs=`rgb(${p.dc[0]|0},${p.dc[1]|0},${p.dc[2]|0})`;p.eqd=EQ.on>0.001;}
       const key=p.cs+'|'+Math.round(a*10);let g=groups.get(key);if(!g){g={c:p.cs,a:Math.round(a*10)/10,path:new Path2D()};groups.set(key,g);}
       g.path.moveTo(p.sx+R,p.sy);g.path.arc(p.sx,p.sy,R,0,6.2832);
     }
     if(glow){x.globalCompositeOperation='lighter';const sz=R*7;
-      for(const p of P){if(p.a<.01)continue;const r=p.c[0],g=p.c[1],red=clamp((r-g)/200),gr=clamp((g-r)/160),k=red>gr?red:gr;
-        if(r>200&&g>150&&p.c[2]<120){x.globalAlpha=p.a*.7;x.drawImage(GLOW_Y,p.sx-sz,p.sy-sz,sz*2,sz*2);}
+      for(const p of P){if(p.a<.01)continue;const r=p.dc[0],g=p.dc[1],red=clamp((r-g)/200),gr=clamp((g-r)/160),k=red>gr?red:gr;
+        if(r>200&&g>150&&p.dc[2]<120){x.globalAlpha=p.a*.7;x.drawImage(GLOW_Y,p.sx-sz,p.sy-sz,sz*2,sz*2);}
         else if(k>.3){x.globalAlpha=p.a*.42*k;x.drawImage(red>gr?GLOW_R:GLOW_G,p.sx-sz/2,p.sy-sz/2,sz,sz);}}
       x.globalCompositeOperation='source-over';}
     for(const g of groups.values()){x.globalAlpha=Math.max(.02,g.a);x.fillStyle=g.c;x.fill(g.path);}
@@ -620,7 +637,7 @@ const field=(()=>{
   let cleared=false,lastKey='';
   resize();addEventListener('resize',()=>{resize();});
   requestAnimationFrame(frame);
-  return{morph,wave,F,Cam,G,P,TI,get w(){return w},get h(){return h},
+  return{morph,wave,F,Cam,G,P,TI,EQ,get w(){return w},get h(){return h},
     alpha(a,d=1.2){gsap.to(F,{a,duration:d,ease:'power2.inOut',overwrite:'auto'});},
     origin(nx,ny){if(form&&form.type==='map'){const hh=form.h*h,ww=hh/AU.aspect;return[form.cx*w-ww/2+nx*ww,form.cy*h-hh/2+ny*hh];}return[w/2,h/2];},
     form:()=>form};
@@ -643,6 +660,7 @@ function show(el,base){
     const dd=p.dataset.delay!=null?base+ +p.dataset.delay:(el.dataset.delay!=null?base+ +el.dataset.delay:d);
     if(p.matches('.t')&&p._split){gsap.set(p,{autoAlpha:1});
       gsap.fromTo(p._split.lines,{yPercent:118,rotate:2.5},{yPercent:0,rotate:0,duration:1.25,ease:'expo.out',stagger:.11,delay:dd,overwrite:true});}
+    else if(p.classList.contains('slow')){gsap.fromTo(p,{autoAlpha:0,filter:'blur(14px)'},{autoAlpha:1,filter:'blur(0px)',duration:3.4,ease:'power2.inOut',delay:dd,overwrite:true,clearProps:'filter'});}
     else if(p!==el||!p.matches('.t')){gsap.fromTo(p,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:1.2,ease:'expo.out',delay:dd,overwrite:true});}
     d+=.14;
   });
@@ -949,10 +967,28 @@ SC[6]={beats:4,apply(b,c){
 $('#toggle').addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)go(6,+v);});
 
 SC[7]={beats:2,apply(){field.alpha(0,.8);}};
-SC[8]={beats:2,apply(b,c){
+const call=(()=>{const a=new Audio('llamada.mp3');a.preload='auto';a.volume=1;let raf=0,vol={v:1};
+  const tap=$('#tapplay');
+  function tick(){field.EQ.t=a.currentTime;a.volume=vol.v;if(!a.paused)raf=requestAnimationFrame(tick);}
+  a.addEventListener('play',()=>{tap.classList.remove('on');cancelAnimationFrame(raf);tick();});
+  a.addEventListener('ended',()=>{if(S===8&&B===2)go(8,3);});
+  function start(){gsap.killTweensOf(vol);vol.v=1;a.volume=1;a.currentTime=0;gsap.to(field.EQ,{on:1,duration:1.2,overwrite:true});
+    const pr=a.play();if(pr)pr.catch(()=>tap.classList.add('on'));}
+  tap.addEventListener('click',e=>{e.stopPropagation();a.play();});
+  return{play:start,stop(d=.6){tap.classList.remove('on');gsap.to(field.EQ,{on:0,duration:d+.8,overwrite:true});
+    if(a.paused){a.currentTime=0;return;}gsap.killTweensOf(vol);gsap.to(vol,{v:0,duration:d,ease:'power1.in',onUpdate:()=>{a.volume=vol.v;},onComplete:()=>{a.pause();a.currentTime=0;}});}};})();
+let callDC=null;
+SC[8]={beats:5,apply(b,c){
+  if(callDC){callDC.kill();callDC=null;}
   if(c.enter){field.morph(MAP_FULL,2.4);field.wave(COL.red,null,1);}
-  field.alpha(.12,1.4);
-}};
+  if(b!==2)call.stop(b===3?1.6:.5);
+  if(b<=1)field.alpha(.12,1.4);
+  $('#s8').classList.toggle('eq',b===2);
+  if(b===2){field.alpha(.95,1.4);callDC=gsap.delayedCall(c.enter?1.6:.7,()=>call.play());}
+  if(b===3)field.alpha(0,2.8);
+  if(b===4){field.alpha(0,.6);callDC=gsap.delayedCall(2,()=>field.alpha(.12,2.6));}
+},leave(){if(callDC)callDC.kill();call.stop(.35);$('#s8').classList.remove('eq');}};
+window.D4Q={field};
 SC[9]={beats:1,apply(b,c){if(c.enter)mapBg();}};
 function mapBg(){const f=field.form();if(!f||f!==MAP_FULL)field.morph(MAP_FULL,2);field.wave(COL.white,null,1.4);field.alpha(.12,1.6);}
 SC[10]={beats:1,apply(b,c){if(c.enter)mapBg();}};
