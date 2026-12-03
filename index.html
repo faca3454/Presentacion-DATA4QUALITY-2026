@@ -424,8 +424,8 @@ body.presenting #nav:hover{opacity:1}
       </div>
       <div class="calbox fx" data-delay=".3">
         <div class="calhead"><b id="upt">0,00 %</b><span>de disponibilidad<br>en todo 2023</span></div>
-        <svg id="cal" viewBox="0 0 560 262" font-family="Inter,Arial"></svg>
-        <p class="calnote">Cada cuadrado es un día del año. <span class="red">Solo uno falló:</span> el 8 de noviembre, 12 horas sin red.</p>
+        <svg id="cal" viewBox="0 0 600 250" font-family="Inter,Arial"></svg>
+        <p class="calnote">En el promedio del año, ese día es <b>una línea casi invisible</b>.<br>De cerca, fueron <span class="red">12 horas sin red</span>.</p>
       </div>
     </div>
     <div class="rview" data-b="1">
@@ -978,20 +978,29 @@ SC[5]={beats:3,apply(b,c){
 },leave(){if(moneyDC)moneyDC.kill();gsap.to(field.Cam,{s:1,k:0,duration:.01});gsap.to(field.G,{sub:0,gold:0,other:1,duration:.01});}};
 
 /* --- dos informes --- */
-/* informe de la empresa: calendario del año, un cuadrado por día */
-(()=>{const svg=$('#cal'),M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],D=[31,28,31,30,31,30,31,31,30,31,30,31];
-  const cx=48,cs=16.2,rh=21.5;let h='';
-  M.forEach((m,r)=>{const y=r*rh;h+=`<text x="0" y="${y+12.5}" font-size="12.5" font-weight="600" fill="#a3a3ad">${m}</text>`;
-    for(let d=0;d<D[r];d++){const hit=r===10&&d===7;h+=`<rect class="dd${hit?' hit':''}" x="${cx+d*cs}" y="${y}" width="${cs-3}" height="${rh-6}" rx="2.5" fill="#2fd27a"/>`;}});
-  const hx=cx+7*cs+(cs-3)/2,hy=10*rh+(rh-6)/2;
-  h+=`<circle class="hring" cx="${hx}" cy="${hy}" r="9" fill="none" stroke="#ff3b30" stroke-width="2.5" opacity="0"/>`;
-  svg.innerHTML=h;})();
-function calAnim(d){const days=$$('#cal .dd'),hit=$('#cal .hit');$('#upt').textContent='0,00 %';
-  gsap.killTweensOf([...days,$('#cal .hring')]);gsap.set(hit,{attr:{fill:'#2fd27a'}});
-  gsap.fromTo(days,{opacity:0},{opacity:.85,duration:.25,stagger:.0045,ease:'none',delay:d});
-  gsap.delayedCall(d+.4,()=>numTo($('#upt'),99.86,{dur:2,dec:2,suffix:' %'}));
-  gsap.to(hit,{attr:{fill:'#ff3b30'},opacity:1,duration:.4,delay:d+2.4});
-  gsap.set('#cal .hring',{opacity:0});gsap.fromTo('#cal .hring',{attr:{r:8},opacity:.9},{attr:{r:26},opacity:0,duration:1.4,repeat:3,ease:'power1.out',delay:d+2.4,immediateRender:false});}
+/* informe de la empresa: el año entero en una barra, y el 8 de noviembre ampliado */
+(()=>{const svg=$('#cal'),W=600,sx=W*(311.5/365),M='EFMAMJJASOND',hx=h=>W*h/24;let g='';
+  g+=`<text x="0" y="18" font-size="15" font-weight="700" fill="#d6d6dc">Todo 2023</text>`;
+  g+=`<rect x="0" y="28" width="${W}" height="34" rx="6" fill="#1c1c22"/><rect class="ybar" x="0" y="28" width="${W}" height="34" rx="6" fill="#2fd27a"/>`;
+  for(let m=0;m<12;m++){const x=W*(m+.5)/12;g+=`<text class="ylb" x="${x}" y="80" font-size="12" font-weight="600" fill="#8f8f99" text-anchor="middle">${M[m]}</text>`;}
+  g+=`<rect class="ymark" x="${sx-1.2}" y="24" width="2.4" height="42" fill="#ff3b30" opacity="0"/>`;
+  g+=`<path class="zoom" d="M${sx-1.2},66 L0,136 L${W},136 L${sx+1.2},66 Z" fill="rgba(255,59,48,.07)" stroke="rgba(255,59,48,.35)" stroke-width="1" opacity="0"/>`;
+  g+=`<g class="day" opacity="0"><text x="0" y="128" font-size="15" font-weight="700" fill="#d6d6dc">8 de noviembre</text>
+    <rect x="0" y="138" width="${W}" height="34" rx="6" fill="#2fd27a"/>
+    <rect class="dred" x="${hx(4+5/60)}" y="138" width="${hx(16)-hx(4+5/60)}" height="34" fill="#ff3b30"/>
+    ${[[0,'00:00','start'],[4+5/60,'04:05','middle'],[16,'16:00','middle'],[24,'24:00','end']].map(([h,t,a])=>`<text x="${hx(h)}" y="192" font-size="12.5" font-weight="600" fill="#a3a3ad" text-anchor="${a}">${t}</text>`).join('')}
+    <text class="dlb" x="${(hx(4+5/60)+hx(16))/2}" y="160" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">12 h sin red</text></g>`;
+  svg.innerHTML=g;})();
+function calAnim(d){const q=s=>$('#cal '+s);$('#upt').textContent='0,00 %';
+  gsap.killTweensOf(['#cal .ybar','#cal .ymark','#cal .zoom','#cal .day','#cal .dred','#cal .dlb','#cal .ylb']);
+  gsap.fromTo(q('.ybar'),{scaleX:0,transformOrigin:'0 0'},{scaleX:1,duration:1.8,ease:'power2.inOut',delay:d});
+  gsap.fromTo('#cal .ylb',{opacity:0},{opacity:1,duration:.4,stagger:.1,delay:d+.2});
+  gsap.delayedCall(d+.2,()=>numTo($('#upt'),99.86,{dur:2,dec:2,suffix:' %'}));
+  gsap.fromTo(q('.ymark'),{opacity:0},{opacity:1,duration:.5,delay:d+2.4});
+  gsap.fromTo(q('.zoom'),{opacity:0},{opacity:1,duration:.9,ease:'power2.out',delay:d+3});
+  gsap.fromTo(q('.day'),{opacity:0,y:-10},{opacity:1,y:0,duration:.9,ease:'power2.out',delay:d+3.2});
+  gsap.fromTo(q('.dred'),{scaleX:0,transformOrigin:'0 0'},{scaleX:1,duration:1.8,ease:'power2.inOut',delay:d+3.8});
+  gsap.fromTo(q('.dlb'),{opacity:0},{opacity:1,duration:.6,delay:d+5.2});}
 /* informe de una persona: mapa de Australia, cada punto rojo = 5 personas */
 const OUTLINE=new Path2D(); const OUTLINE_D='M0.7423,0.0171L0.7404,0.0231L0.7441,0.0295L0.7478,0.0362L0.7492,0.0423L0.7506,0.0489L0.7524,0.0587L0.7515,0.0670L0.7538,0.0733L0.7566,0.0841L0.7617,0.0873L0.7679,0.0828L0.7745,0.0808L0.7788,0.0882L0.7854,0.0933L0.7921,0.0984L0.7939,0.1052L0.7948,0.1117L0.7963,0.1223L0.7990,0.1323L0.7984,0.1394L0.7998,0.1458L0.8034,0.1513L0.8085,0.1566L0.8137,0.1700L0.8156,0.1773L0.8143,0.1871L0.8133,0.1955L0.8180,0.2024L0.8198,0.2119L0.8244,0.2187L0.8297,0.2219L0.8374,0.2239L0.8443,0.2284L0.8519,0.2345L0.8585,0.2394L0.8643,0.2425L0.8713,0.2479L0.8772,0.2496L0.8826,0.2560L0.8792,0.2622L0.8850,0.2700L0.8922,0.2781L0.8953,0.2884L0.8986,0.2969L0.9002,0.3045L0.9019,0.3114L0.9047,0.3167L0.9114,0.3200L0.9106,0.3129L0.9178,0.3147L0.9254,0.3202L0.9314,0.3304L0.9314,0.3385L0.9330,0.3468L0.9391,0.3539L0.9494,0.3633L0.9576,0.3667L0.9632,0.3778L0.9688,0.3839L0.9740,0.3901L0.9780,0.3990L0.9845,0.4059L0.9847,0.4137L0.9873,0.4192L0.9887,0.4323L0.9907,0.4530L0.9896,0.4595L0.9916,0.4660L0.9962,0.4772L0.9979,0.4858L1.0010,0.4917L1.0008,0.5008L1.0017,0.5108L0.9981,0.5169L0.9953,0.5244L0.9952,0.5308L0.9934,0.5432L0.9913,0.5518L0.9874,0.5644L0.9878,0.5753L0.9862,0.5849L0.9853,0.5921L0.9813,0.6033L0.9757,0.6117L0.9753,0.6181L0.9735,0.6243L0.9679,0.6298L0.9607,0.6367L0.9535,0.6457L0.9501,0.6523L0.9477,0.6595L0.9449,0.6653L0.9438,0.6728L0.9392,0.6806L0.9350,0.6879L0.9324,0.6999L0.9322,0.7081L0.9292,0.7142L0.9213,0.7278L0.9168,0.7362L0.9152,0.7458L0.9143,0.7543L0.9135,0.7604L0.9117,0.7662L0.9108,0.7784L0.9117,0.7845L0.9110,0.7908L0.9048,0.7968L0.8991,0.8021L0.8857,0.8027L0.8687,0.8042L0.8592,0.8078L0.8531,0.8120L0.8472,0.8176L0.8338,0.8331L0.8233,0.8348L0.8179,0.8373L0.8240,0.8393L0.8245,0.8471L0.8188,0.8436L0.8142,0.8390L0.8073,0.8332L0.8009,0.8312L0.7991,0.8245L0.7994,0.8185L0.7923,0.8233L0.7866,0.8274L0.7805,0.8218L0.7880,0.8190L0.7905,0.8132L0.7849,0.8066L0.7761,0.8127L0.7762,0.8198L0.7652,0.8261L0.7580,0.8343L0.7512,0.8386L0.7434,0.8359L0.7338,0.8302L0.7282,0.8257L0.7215,0.8229L0.7111,0.8198L0.7028,0.8235L0.6933,0.8160L0.6883,0.8127L0.6787,0.8110L0.6728,0.8064L0.6684,0.7977L0.6600,0.7877L0.6567,0.7805L0.6578,0.7724L0.6596,0.7642L0.6564,0.7543L0.6520,0.7450L0.6443,0.7359L0.6392,0.7313L0.6427,0.7258L0.6362,0.7246L0.6263,0.7298L0.6180,0.7288L0.6217,0.7220L0.6261,0.7091L0.6256,0.7004L0.6200,0.6897L0.6156,0.6808L0.6114,0.6902L0.6102,0.6993L0.6057,0.7130L0.5953,0.7143L0.5893,0.7162L0.5889,0.7055L0.5962,0.7055L0.5998,0.7005L0.6002,0.6914L0.6005,0.6835L0.6047,0.6706L0.6080,0.6655L0.6113,0.6576L0.6097,0.6491L0.6112,0.6351L0.6080,0.6289L0.6082,0.6368L0.6019,0.6454L0.5973,0.6565L0.5945,0.6631L0.5869,0.6670L0.5794,0.6718L0.5744,0.6762L0.5667,0.6894L0.5624,0.6955L0.5635,0.7064L0.5565,0.7050L0.5507,0.7002L0.5445,0.6944L0.5479,0.6876L0.5465,0.6816L0.5442,0.6739L0.5398,0.6679L0.5360,0.6629L0.5335,0.6532L0.5290,0.6487L0.5214,0.6479L0.5182,0.6419L0.5163,0.6344L0.5197,0.6279L0.5121,0.6235L0.5055,0.6169L0.4990,0.6163L0.4829,0.6088L0.4722,0.6109L0.4571,0.6005L0.4490,0.5957L0.4428,0.5941L0.4338,0.5975L0.4175,0.5967L0.4036,0.5983L0.3942,0.5993L0.3882,0.6007L0.3781,0.6066L0.3662,0.6124L0.3565,0.6151L0.3477,0.6187L0.3417,0.6198L0.3342,0.6203L0.3182,0.6185L0.3040,0.6265L0.2965,0.6300L0.2839,0.6387L0.2781,0.6406L0.2711,0.6430L0.2642,0.6571L0.2563,0.6698L0.2492,0.6721L0.2419,0.6719L0.2346,0.6716L0.2190,0.6750L0.2139,0.6705L0.2005,0.6695L0.1858,0.6710L0.1787,0.6726L0.1707,0.6731L0.1619,0.6744L0.1564,0.6786L0.1518,0.6874L0.1426,0.6903L0.1286,0.6995L0.1191,0.7078L0.1123,0.7101L0.1054,0.7115L0.0944,0.7094L0.0875,0.7092L0.0788,0.7079L0.0714,0.7038L0.0657,0.7015L0.0591,0.6926L0.0480,0.6852L0.0413,0.6836L0.0404,0.6769L0.0405,0.6688L0.0409,0.6593L0.0456,0.6635L0.0539,0.6599L0.0581,0.6488L0.0578,0.6426L0.0564,0.6318L0.0591,0.6232L0.0595,0.6066L0.0585,0.6004L0.0524,0.5879L0.0484,0.5770L0.0430,0.5643L0.0409,0.5534L0.0397,0.5379L0.0400,0.5288L0.0375,0.5198L0.0318,0.5113L0.0309,0.5049L0.0250,0.4934L0.0203,0.4868L0.0186,0.4703L0.0169,0.4642L0.0090,0.4489L-0.0004,0.4358L-0.0041,0.4286L0.0020,0.4291L0.0049,0.4364L0.0096,0.4412L0.0125,0.4332L0.0060,0.4261L0.0041,0.4201L0.0012,0.4144L0.0091,0.4180L0.0083,0.4247L0.0148,0.4310L0.0206,0.4334L0.0212,0.4270L0.0215,0.4186L0.0160,0.4093L0.0110,0.3979L0.0080,0.3922L0.0055,0.3837L0.0017,0.3760L0.0018,0.3669L0.0035,0.3591L0.0101,0.3457L0.0104,0.3386L0.0111,0.3307L0.0083,0.3226L0.0111,0.3135L0.0151,0.3020L0.0185,0.3091L0.0197,0.3180L0.0256,0.3138L0.0312,0.3021L0.0375,0.2960L0.0452,0.2929L0.0524,0.2888L0.0603,0.2816L0.0662,0.2754L0.0811,0.2661L0.0868,0.2642L0.0943,0.2640L0.1010,0.2664L0.1079,0.2640L0.1179,0.2575L0.1271,0.2549L0.1345,0.2530L0.1432,0.2452L0.1495,0.2457L0.1597,0.2442L0.1704,0.2428L0.1763,0.2408L0.1874,0.2357L0.1948,0.2302L0.1988,0.2257L0.2026,0.2195L0.2051,0.2140L0.2084,0.2067L0.2154,0.1990L0.2218,0.1923L0.2200,0.1797L0.2188,0.1714L0.2218,0.1630L0.2260,0.1583L0.2332,0.1531L0.2364,0.1464L0.2420,0.1511L0.2468,0.1602L0.2497,0.1675L0.2532,0.1730L0.2553,0.1654L0.2555,0.1594L0.2609,0.1626L0.2615,0.1553L0.2552,0.1497L0.2532,0.1440L0.2552,0.1371L0.2615,0.1416L0.2683,0.1387L0.2763,0.1416L0.2823,0.1417L0.2764,0.1402L0.2758,0.1337L0.2802,0.1290L0.2746,0.1239L0.2760,0.1164L0.2823,0.1126L0.2893,0.1139L0.2859,0.1070L0.2909,0.1026L0.2974,0.1054L0.2959,0.0989L0.2965,0.0925L0.3024,0.0884L0.3048,0.0821L0.3069,0.0878L0.3121,0.0917L0.3152,0.0848L0.3176,0.0775L0.3248,0.0748L0.3317,0.0768L0.3338,0.0707L0.3399,0.0680L0.3469,0.0725L0.3529,0.0769L0.3587,0.0827L0.3617,0.0879L0.3691,0.0943L0.3676,0.1003L0.3663,0.1118L0.3689,0.1053L0.3735,0.0997L0.3789,0.0961L0.3909,0.0992L0.3938,0.1057L0.3952,0.0998L0.4036,0.1038L0.4085,0.0981L0.4045,0.0925L0.3989,0.0853L0.4049,0.0754L0.4084,0.0690L0.4103,0.0623L0.4161,0.0596L0.4208,0.0547L0.4180,0.0479L0.4223,0.0430L0.4256,0.0367L0.4295,0.0321L0.4359,0.0339L0.4381,0.0280L0.4447,0.0233L0.4501,0.0261L0.4573,0.0261L0.4657,0.0262L0.4733,0.0250L0.4786,0.0214L0.4798,0.0138L0.4759,0.0042L0.4674,0.0045L0.4627,0.0003L0.4690,-0.0010L0.4780,0.0007L0.4854,0.0014L0.4918,0.0078L0.4979,0.0108L0.5052,0.0131L0.5115,0.0137L0.5173,0.0167L0.5242,0.0198L0.5320,0.0179L0.5395,0.0237L0.5475,0.0219L0.5558,0.0172L0.5608,0.0134L0.5588,0.0199L0.5638,0.0237L0.5657,0.0301L0.5718,0.0269L0.5747,0.0170L0.5788,0.0221L0.5844,0.0245L0.5770,0.0403L0.5784,0.0464L0.5751,0.0526L0.5678,0.0513L0.5618,0.0548L0.5618,0.0637L0.5625,0.0725L0.5608,0.0786L0.5522,0.0908L0.5494,0.0984L0.5594,0.1070L0.5687,0.1138L0.5751,0.1209L0.5812,0.1218L0.5832,0.1277L0.5908,0.1291L0.5960,0.1326L0.6016,0.1355L0.6112,0.1442L0.6195,0.1511L0.6260,0.1532L0.6338,0.1552L0.6410,0.1596L0.6444,0.1685L0.6555,0.1746L0.6618,0.1778L0.6684,0.1793L0.6759,0.1770L0.6839,0.1710L0.6859,0.1647L0.6935,0.1491L0.6969,0.1370L0.6978,0.1280L0.6993,0.1196L0.7025,0.1079L0.7030,0.0983L0.7011,0.0875L0.7028,0.0786L0.7000,0.0723L0.7013,0.0618L0.7041,0.0535L0.7033,0.0447L0.7075,0.0401L0.7066,0.0331L0.7081,0.0206L0.7117,0.0155L0.7140,0.0081L0.7164,-0.0019L0.7171,-0.0109L0.7231,-0.0149L0.7309,-0.0092L0.7329,-0.0035L0.7341,0.0026L0.7346,0.0134L0.7423,0.0171ZM0.7887,0.9083L0.7963,0.9098L0.8019,0.9126L0.8080,0.9169L0.8153,0.9203L0.8267,0.9212L0.8335,0.9221L0.8371,0.9157L0.8440,0.9146L0.8517,0.9115L0.8577,0.9114L0.8630,0.9081L0.8695,0.9141L0.8693,0.9202L0.8700,0.9286L0.8694,0.9362L0.8694,0.9457L0.8697,0.9525L0.8707,0.9603L0.8668,0.9548L0.8628,0.9619L0.8625,0.9684L0.8601,0.9767L0.8611,0.9879L0.8618,0.9952L0.8548,0.9939L0.8575,0.9876L0.8516,0.9836L0.8486,0.9906L0.8447,0.9815L0.8459,0.9880L0.8438,0.9941L0.8373,0.9952L0.8382,1.0013L0.8362,1.0081L0.8299,1.0119L0.8227,1.0088L0.8136,1.0098L0.8123,1.0034L0.8076,0.9984L0.8045,0.9922L0.8005,0.9876L0.7942,0.9724L0.7925,0.9609L0.7984,0.9673L0.7965,0.9608L0.7935,0.9531L0.7889,0.9460L0.7854,0.9394L0.7820,0.9312L0.7801,0.9229L0.7788,0.9153L0.7803,0.9082L0.7887,0.9083Z';
 const people=(()=>{
@@ -1007,15 +1016,19 @@ const people=(()=>{
   function draw(now){const{x,w,h}=g,{ox,oy,mw,mh,r}=box;x.clearRect(0,0,w,h);
     x.save();x.translate(ox,oy);x.scale(mw,mh);x.lineWidth=2.2/Math.min(mw,mh)*1.1;x.strokeStyle='rgba(244,242,238,.85)';x.lineJoin='round';
     if(!OUTLINE.__ok){OUTLINE.addPath(new Path2D(OUTLINE_D));OUTLINE.__ok=1;}x.stroke(OUTLINE);x.restore();
-    const grey=new Path2D(),reds=new Path2D();let lit=0,anim=false;
+    const grey=new Path2D(),reds=new Path2D(),fxs=[];let lit=0,anim=false;
     for(let i=0;i<P.length;i++){const px=ox+P[i][0]*mw,py=oy+P[i][1]*mh,wn=when[i];
-      if(wn>=0&&R.t>=wn){lit++;reds.moveTo(px+r,py);reds.arc(px,py,r,0,6.283);const age=(R.t-wn)*3.2;
-        if(age<1){anim=true;x.strokeStyle=`rgba(255,59,48,${(1-age)*.8})`;x.lineWidth=1.5;x.beginPath();x.arc(px,py,r+age*r*5,0,6.283);x.stroke();}}
+      if(wn>=0&&R.t>=wn){lit++;const age=(R.t-wn)*7;
+        if(age<1){anim=true;fxs.push(px,py,age);grey.moveTo(px+r,py);grey.arc(px,py,r,0,6.283);continue;}
+        reds.moveTo(px+r,py);reds.arc(px,py,r,0,6.283);}
       else{grey.moveTo(px+r,py);grey.arc(px,py,r,0,6.283);}}
     x.fillStyle='#34343c';x.fill(grey);x.fillStyle='#ff3b30';x.fill(reds);
+    for(let k=0;k<fxs.length;k+=3){const px=fxs[k],py=fxs[k+1],age=fxs[k+2],e=1-Math.pow(1-age,3);
+      x.globalAlpha=e;x.fillStyle='#ff3b30';x.beginPath();x.arc(px,py,r*(.35+.65*e),0,6.283);x.fill();
+      x.globalAlpha=(1-age)*.45;x.strokeStyle='#ff3b30';x.lineWidth=1.2;x.beginPath();x.arc(px,py,r+e*r*3.2,0,6.283);x.stroke();x.globalAlpha=1;}
     $('#pcount').textContent=fmt(Math.min(2145,lit*5));
-    if(run&&(R.t<1||anim))raf=requestAnimationFrame(draw);else run=false;}
-  return{start(d=0){cancelAnimationFrame(raf);lay();run=true;R.t=0;gsap.killTweensOf(R);gsap.to(R,{t:1,duration:3.6,ease:'power1.inOut',delay:d});raf=requestAnimationFrame(draw);},
+    if(run&&(R.t<1.15||anim))raf=requestAnimationFrame(draw);else run=false;}
+  return{start(d=0){cancelAnimationFrame(raf);lay();run=true;R.t=0;gsap.killTweensOf(R);gsap.to(R,{t:1.15,duration:8.5,ease:'sine.inOut',delay:d});raf=requestAnimationFrame(draw);},
     stop(){run=false;cancelAnimationFrame(raf);}};
 })();
 function moveInd(v){const btn=$$('#toggle button')[v];$$('#toggle button').forEach((b,i)=>b.classList.toggle('on',i===v));

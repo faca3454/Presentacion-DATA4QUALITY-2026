@@ -424,8 +424,8 @@ body.presenting #nav:hover{opacity:1}
       </div>
       <div class="calbox fx" data-delay=".3">
         <div class="calhead"><b id="upt">0,00 %</b><span>de disponibilidad<br>en todo 2023</span></div>
-        <svg id="cal" viewBox="0 0 560 262" font-family="Inter,Arial"></svg>
-        <p class="calnote">Cada cuadrado es un día del año. <span class="red">Solo uno falló:</span> el 8 de noviembre, 12 horas sin red.</p>
+        <svg id="cal" viewBox="0 0 600 250" font-family="Inter,Arial"></svg>
+        <p class="calnote">En el promedio del año, ese día es <b>una línea casi invisible</b>.<br>De cerca, fueron <span class="red">12 horas sin red</span>.</p>
       </div>
     </div>
     <div class="rview" data-b="1">
@@ -942,20 +942,29 @@ SC[5]={beats:3,apply(b,c){
 },leave(){if(moneyDC)moneyDC.kill();gsap.to(field.Cam,{s:1,k:0,duration:.01});gsap.to(field.G,{sub:0,gold:0,other:1,duration:.01});}};
 
 /* --- dos informes --- */
-/* informe de la empresa: calendario del año, un cuadrado por día */
-(()=>{const svg=$('#cal'),M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],D=[31,28,31,30,31,30,31,31,30,31,30,31];
-  const cx=48,cs=16.2,rh=21.5;let h='';
-  M.forEach((m,r)=>{const y=r*rh;h+=`<text x="0" y="${y+12.5}" font-size="12.5" font-weight="600" fill="#a3a3ad">${m}</text>`;
-    for(let d=0;d<D[r];d++){const hit=r===10&&d===7;h+=`<rect class="dd${hit?' hit':''}" x="${cx+d*cs}" y="${y}" width="${cs-3}" height="${rh-6}" rx="2.5" fill="#2fd27a"/>`;}});
-  const hx=cx+7*cs+(cs-3)/2,hy=10*rh+(rh-6)/2;
-  h+=`<circle class="hring" cx="${hx}" cy="${hy}" r="9" fill="none" stroke="#ff3b30" stroke-width="2.5" opacity="0"/>`;
-  svg.innerHTML=h;})();
-function calAnim(d){const days=$$('#cal .dd'),hit=$('#cal .hit');$('#upt').textContent='0,00 %';
-  gsap.killTweensOf([...days,$('#cal .hring')]);gsap.set(hit,{attr:{fill:'#2fd27a'}});
-  gsap.fromTo(days,{opacity:0},{opacity:.85,duration:.25,stagger:.0045,ease:'none',delay:d});
-  gsap.delayedCall(d+.4,()=>numTo($('#upt'),99.86,{dur:2,dec:2,suffix:' %'}));
-  gsap.to(hit,{attr:{fill:'#ff3b30'},opacity:1,duration:.4,delay:d+2.4});
-  gsap.set('#cal .hring',{opacity:0});gsap.fromTo('#cal .hring',{attr:{r:8},opacity:.9},{attr:{r:26},opacity:0,duration:1.4,repeat:3,ease:'power1.out',delay:d+2.4,immediateRender:false});}
+/* informe de la empresa: el año entero en una barra, y el 8 de noviembre ampliado */
+(()=>{const svg=$('#cal'),W=600,sx=W*(311.5/365),M='EFMAMJJASOND',hx=h=>W*h/24;let g='';
+  g+=`<text x="0" y="18" font-size="15" font-weight="700" fill="#d6d6dc">Todo 2023</text>`;
+  g+=`<rect x="0" y="28" width="${W}" height="34" rx="6" fill="#1c1c22"/><rect class="ybar" x="0" y="28" width="${W}" height="34" rx="6" fill="#2fd27a"/>`;
+  for(let m=0;m<12;m++){const x=W*(m+.5)/12;g+=`<text class="ylb" x="${x}" y="80" font-size="12" font-weight="600" fill="#8f8f99" text-anchor="middle">${M[m]}</text>`;}
+  g+=`<rect class="ymark" x="${sx-1.2}" y="24" width="2.4" height="42" fill="#ff3b30" opacity="0"/>`;
+  g+=`<path class="zoom" d="M${sx-1.2},66 L0,136 L${W},136 L${sx+1.2},66 Z" fill="rgba(255,59,48,.07)" stroke="rgba(255,59,48,.35)" stroke-width="1" opacity="0"/>`;
+  g+=`<g class="day" opacity="0"><text x="0" y="128" font-size="15" font-weight="700" fill="#d6d6dc">8 de noviembre</text>
+    <rect x="0" y="138" width="${W}" height="34" rx="6" fill="#2fd27a"/>
+    <rect class="dred" x="${hx(4+5/60)}" y="138" width="${hx(16)-hx(4+5/60)}" height="34" fill="#ff3b30"/>
+    ${[[0,'00:00','start'],[4+5/60,'04:05','middle'],[16,'16:00','middle'],[24,'24:00','end']].map(([h,t,a])=>`<text x="${hx(h)}" y="192" font-size="12.5" font-weight="600" fill="#a3a3ad" text-anchor="${a}">${t}</text>`).join('')}
+    <text class="dlb" x="${(hx(4+5/60)+hx(16))/2}" y="160" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">12 h sin red</text></g>`;
+  svg.innerHTML=g;})();
+function calAnim(d){const q=s=>$('#cal '+s);$('#upt').textContent='0,00 %';
+  gsap.killTweensOf(['#cal .ybar','#cal .ymark','#cal .zoom','#cal .day','#cal .dred','#cal .dlb','#cal .ylb']);
+  gsap.fromTo(q('.ybar'),{scaleX:0,transformOrigin:'0 0'},{scaleX:1,duration:1.8,ease:'power2.inOut',delay:d});
+  gsap.fromTo('#cal .ylb',{opacity:0},{opacity:1,duration:.4,stagger:.1,delay:d+.2});
+  gsap.delayedCall(d+.2,()=>numTo($('#upt'),99.86,{dur:2,dec:2,suffix:' %'}));
+  gsap.fromTo(q('.ymark'),{opacity:0},{opacity:1,duration:.5,delay:d+2.4});
+  gsap.fromTo(q('.zoom'),{opacity:0},{opacity:1,duration:.9,ease:'power2.out',delay:d+3});
+  gsap.fromTo(q('.day'),{opacity:0,y:-10},{opacity:1,y:0,duration:.9,ease:'power2.out',delay:d+3.2});
+  gsap.fromTo(q('.dred'),{scaleX:0,transformOrigin:'0 0'},{scaleX:1,duration:1.8,ease:'power2.inOut',delay:d+3.8});
+  gsap.fromTo(q('.dlb'),{opacity:0},{opacity:1,duration:.6,delay:d+5.2});}
 /* informe de una persona: mapa de Australia, cada punto rojo = 5 personas */
 const OUTLINE=new Path2D(); const OUTLINE_D='/*OUTLINE*/';
 const people=(()=>{
@@ -971,15 +980,19 @@ const people=(()=>{
   function draw(now){const{x,w,h}=g,{ox,oy,mw,mh,r}=box;x.clearRect(0,0,w,h);
     x.save();x.translate(ox,oy);x.scale(mw,mh);x.lineWidth=2.2/Math.min(mw,mh)*1.1;x.strokeStyle='rgba(244,242,238,.85)';x.lineJoin='round';
     if(!OUTLINE.__ok){OUTLINE.addPath(new Path2D(OUTLINE_D));OUTLINE.__ok=1;}x.stroke(OUTLINE);x.restore();
-    const grey=new Path2D(),reds=new Path2D();let lit=0,anim=false;
+    const grey=new Path2D(),reds=new Path2D(),fxs=[];let lit=0,anim=false;
     for(let i=0;i<P.length;i++){const px=ox+P[i][0]*mw,py=oy+P[i][1]*mh,wn=when[i];
-      if(wn>=0&&R.t>=wn){lit++;reds.moveTo(px+r,py);reds.arc(px,py,r,0,6.283);const age=(R.t-wn)*3.2;
-        if(age<1){anim=true;x.strokeStyle=`rgba(255,59,48,${(1-age)*.8})`;x.lineWidth=1.5;x.beginPath();x.arc(px,py,r+age*r*5,0,6.283);x.stroke();}}
+      if(wn>=0&&R.t>=wn){lit++;const age=(R.t-wn)*7;
+        if(age<1){anim=true;fxs.push(px,py,age);grey.moveTo(px+r,py);grey.arc(px,py,r,0,6.283);continue;}
+        reds.moveTo(px+r,py);reds.arc(px,py,r,0,6.283);}
       else{grey.moveTo(px+r,py);grey.arc(px,py,r,0,6.283);}}
     x.fillStyle='#34343c';x.fill(grey);x.fillStyle='#ff3b30';x.fill(reds);
+    for(let k=0;k<fxs.length;k+=3){const px=fxs[k],py=fxs[k+1],age=fxs[k+2],e=1-Math.pow(1-age,3);
+      x.globalAlpha=e;x.fillStyle='#ff3b30';x.beginPath();x.arc(px,py,r*(.35+.65*e),0,6.283);x.fill();
+      x.globalAlpha=(1-age)*.45;x.strokeStyle='#ff3b30';x.lineWidth=1.2;x.beginPath();x.arc(px,py,r+e*r*3.2,0,6.283);x.stroke();x.globalAlpha=1;}
     $('#pcount').textContent=fmt(Math.min(2145,lit*5));
-    if(run&&(R.t<1||anim))raf=requestAnimationFrame(draw);else run=false;}
-  return{start(d=0){cancelAnimationFrame(raf);lay();run=true;R.t=0;gsap.killTweensOf(R);gsap.to(R,{t:1,duration:3.6,ease:'power1.inOut',delay:d});raf=requestAnimationFrame(draw);},
+    if(run&&(R.t<1.15||anim))raf=requestAnimationFrame(draw);else run=false;}
+  return{start(d=0){cancelAnimationFrame(raf);lay();run=true;R.t=0;gsap.killTweensOf(R);gsap.to(R,{t:1.15,duration:8.5,ease:'sine.inOut',delay:d});raf=requestAnimationFrame(draw);},
     stop(){run=false;cancelAnimationFrame(raf);}};
 })();
 function moveInd(v){const btn=$$('#toggle button')[v];$$('#toggle button').forEach((b,i)=>b.classList.toggle('on',i===v));
