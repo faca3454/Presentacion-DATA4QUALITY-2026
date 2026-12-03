@@ -282,7 +282,7 @@ body.presenting #nav:hover{opacity:1}
 <!-- 3 · UN DÍA SIN RED -->
 <section class="scene" id="s3" data-title="Un día sin red">
   <div class="stackgrid dayframe">
-    <div class="daygrid" data-b="0-4">
+    <div class="daygrid" data-b="0+">
       <div class="vigwrap fx">
         <div class="vig" id="vig">
           <!-- 0 · celular -->
@@ -353,14 +353,6 @@ body.presenting #nav:hover{opacity:1}
         <div class="kicker">Un día sin red · hora de Sídney</div>
         <div class="dclock" id="dclock">04:05</div>
         <div class="dtitle" id="dtitle"></div>
-      </div>
-    </div>
-    <div class="center" data-b="5+">
-      <p class="h2 t" style="margin-bottom:5vh">Llamadas al 000 que <span class="red">no se conectaron</span></p>
-      <div class="counter fx">
-        <div class="ccard" data-c="5"><em>Nov. 2023 · Optus ante el Senado</em><b data-to="229">0</b><small>llamadas</small></div>
-        <div class="ccard" data-c="6"><em>Ene. 2024 · la propia Optus</em><b data-to="2697">0</b><small>llamadas</small></div>
-        <div class="ccard" data-c="7"><em>Nov. 2024 · ACMA, el regulador</em><b data-to="2145">0</b><small>personas distintas</small></div>
       </div>
     </div>
   </div>
@@ -870,7 +862,7 @@ const day=(()=>{
   return{goStop,stop,render,reset(){stop();gsap.killTweensOf(st);curI=-1;curLv=-1;V.forEach((v,j)=>{gsap.set(v,{autoAlpha:0});VTL[j].pause(0);});}};
 })();
 let dayDC=null;
-SC[3]={beats:8,apply(b,c){
+SC[3]={beats:5,apply(b,c){
   field.alpha(0,.8);
   if(c.enter)day.reset();
   if(dayDC){dayDC.kill();dayDC=null;}
